@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="324mm" xmlns="http://www.w3.org/2000/svg" height="214mm" version="1.1" viewBox="0 0 1228 811" xmlns:xlink="http://www.w3.org/1999/xlink">
+   <a target="_parent" xlink:href="#C6E0870B-95BC-42BB-995F-235D2EA6A6BE">
+      <polyline fill="none" points="362,10 597,10 597,127" stroke="#0080ff" stroke-width="1"/>
+      <polygon fill="#0080ff" points="597,127 594,113 600,113" stroke="#0080ff" stroke-width="1" stroke-linejoin="miter"/>
+      <text x="444" y="25" fill="#000000" font-size="10" font-family="'Arial Unicode MS','Arial'" text-anchor="middle">registrarCita [datos válidos]</text>
+   </a>
+   <a target="_parent" xlink:href="#5E5CD226-F183-4F39-955E-21EE832A905A">
+      <polyline fill="none" points="601,161 601,393" stroke="#0080ff" stroke-width="1"/>
+      <polygon fill="#0080ff" points="601,393 598,380 604,380" stroke="#0080ff" stroke-width="1" stroke-linejoin="miter"/>
+      <text x="466" y="259" fill="#000000" font-size="10" font-family="'Arial Unicode MS','Arial'" text-anchor="middle">confirmar [antes del inicio, con enlace]</text>
+   </a>
+   <a target="_parent" xlink:href="#550C4A16-2776-460B-A26B-52E6611AA452">
+      <polyline fill="none" points="641,393 641,161" stroke="#0080ff" stroke-width="1"/>
+      <polygon fill="#0080ff" points="641,161 644,174 638,174" stroke="#0080ff" stroke-width="1" stroke-linejoin="miter"/>
+      <text x="847" y="292" fill="#000000" font-size="10" font-family="'Arial Unicode MS','Arial'" text-anchor="middle">reprogramar [intervalo disponible]/ nueva </text>
+      <text x="847" y="302" fill="#000000" font-size="10" font-family="'Arial Unicode MS','Arial'" text-anchor="middle">versión, invalida enlace</text>
+   </a>
+   <a target="_parent" xlink:href="#F2844904-E525-4646-B7BF-97C0D028A446">
+      <polyline fill="none" points="581,132 7,132 7,712 181,712" stroke="#0080ff" stroke-width="1"/>
+      <polygon fill="#0080ff" points="181,712 167,715 167,709" stroke="#0080ff" stroke-width="1" stroke-linejoin="miter"/>
+      <text x="510" y="142" fill="#000000" font-size="10" font-family="'Arial Unicode MS','Arial'" text-anchor="middle">cancelar [con motivo]</text>
+   </a>
+   <a target="_parent" xlink:href="#9E86254B-81D1-48FE-A1D9-9D8DAED87092">
+      <polyline fill="none" points="661,152 967,152 967,624 641,624 641,687" stroke="#0080ff" stroke-width="1"/>
+      <polygon fill="#0080ff" points="641,687 638,673 644,673" stroke="#0080ff" stroke-width="1" stroke-linejoin="miter"/>
+      <text x="766" y="148" fill="#000000" font-size="10" font-family="'Arial Unicode MS','Arial'" text-anchor="middle">marcarAtendida [atención realizada]</text>
+   </a>
+   <a target="_parent" xlink:href="#AE75DA90-CFA2-494E-BBEA-A870A38FC680">
+      <polyline fill="none" points="661,132 1221,132 1221,704 1127,704" stroke="#0080ff" stroke-width="1"/>
+      <polygon fill="#0080ff" points="1127,704 1141,701 1141,707" stroke="#0080ff" stroke-width="1" stroke-linejoin="miter"/>
+      <text x="751" y="129" fill="#000000" font-size="10" font-family="'Arial Unicode MS','Arial'" text-anchor="middle">marcarNoAsistio [tras el inicio]</text>
+   </a>
+   <a target="_parent" xlink:href="#60EC3D18-10E0-411B-8572-133E5FAED4B8">
+      <polyline fill="none" points="581,399 197,399 197,687" stroke="#0080ff" stroke-width="1"/>
+      <polygon fill="#0080ff" points="197,687 194,673 200,673" stroke="#0080ff" stroke-width="1" stroke-linejoin="miter"/>
+      <text x="510" y="408" fill="#000000" font-size="10" font-family="'Arial Unicode MS','Arial'" text-anchor="middle">cancelar [con motivo]</text>
+   </a>
+   <a target="_parent" xlink:href="#523FD763-0F11-49D5-9453-D7DB7360EC84">
+      <polyline fill="none" points="608,427 608,687" stroke="#0080ff" stroke-width="1"/>
+      <polygon fill="#0080ff" points="608,687 605,673 611,673" stroke="#0080ff" stroke-width="1" stroke-linejoin="miter"/>
+      <text x="476" y="494" fill="#000000" font-size="10" font-family="'Arial Unicode MS','Arial'" text-anchor="middle">marcarAtendida [atención realizada]</text>
+   </a>
+   <a target="_parent" xlink:href="#6C4180CF-2A21-421D-B72C-E8611ABD4FBE">
+      <polyline fill="none" points="661,410 1063,410 1063,687" stroke="#0080ff" stroke-width="1"/>
+      <polygon fill="#0080ff" points="1063,687 1060,673 1066,673" stroke="#0080ff" stroke-width="1" stroke-linejoin="miter"/>
+      <text x="751" y="407" fill="#000000" font-size="10" font-family="'Arial Unicode MS','Arial'" text-anchor="middle">marcarNoAsistio [tras el inicio]</text>
+   </a>
+   <a target="_parent" xlink:href="#C6C56859-2EE6-489E-9B48-B9AF04CD72A0">
+      <polyline fill="none" points="221,721 221,787" stroke="#0080ff" stroke-width="1"/>
+      <polygon fill="#0080ff" points="221,787 218,774 224,774" stroke="#0080ff" stroke-width="1" stroke-linejoin="miter"/>
+   </a>
+   <a target="_parent" xlink:href="#8D73AC8A-0008-4F9B-BA1B-FF025A0C5DC5">
+      <polyline fill="none" points="621,721 621,787" stroke="#0080ff" stroke-width="1"/>
+      <polygon fill="#0080ff" points="621,787 618,774 624,774" stroke="#0080ff" stroke-width="1" stroke-linejoin="miter"/>
+   </a>
+   <a target="_parent" xlink:href="#5ABADAC0-AA81-4936-B3F8-5E164EB7FD2F">
+      <polyline fill="none" points="1087,721 1087,787" stroke="#0080ff" stroke-width="1"/>
+      <polygon fill="#0080ff" points="1087,787 1084,774 1090,774" stroke="#0080ff" stroke-width="1" stroke-linejoin="miter"/>
+   </a>
+   <a target="_parent" xlink:href="#5701FD1B-7C37-45D1-9C1D-D13BCDF14199">
+      <polyline fill="none" points="629,127 629,64 674,64 674,144 661,144" stroke="#0080ff" stroke-width="1"/>
+      <polygon fill="#0080ff" points="661,144 674,141 674,147" stroke="#0080ff" stroke-width="1" stroke-linejoin="miter"/>
+      <text x="826" y="82" fill="#000000" font-size="10" font-family="'Arial Unicode MS','Arial'" text-anchor="middle">reprogramar [intervalo disponible]/ nueva </text>
+      <text x="826" y="92" fill="#000000" font-size="10" font-family="'Arial Unicode MS','Arial'" text-anchor="middle">versión, invalida enlace</text>
+   </a>
+   <a target="_parent" xlink:href="#BAEF3C7D-5760-41E3-86B2-475307160BD1">
+      <polyline fill="none" points="581,152 74,152 74,695 181,695" stroke="#0080ff" stroke-width="1"/>
+      <polygon fill="#0080ff" points="181,695 167,698 167,692" stroke="#0080ff" stroke-width="1" stroke-linejoin="miter"/>
+      <text x="434" y="164" fill="#000000" font-size="10" font-family="'Arial Unicode MS','Arial'" text-anchor="middle">rechazar [antes del inicio, con enlace]</text>
+   </a>
+   <a target="_parent" xlink:href="#2AB849E3-614F-423B-8A61-DDAA492F4139">
+      <polyline fill="none" points="581,419 237,419 237,687" stroke="#0080ff" stroke-width="1"/>
+      <polygon fill="#0080ff" points="237,687 234,673 240,673" stroke="#0080ff" stroke-width="1" stroke-linejoin="miter"/>
+      <text x="434" y="431" fill="#000000" font-size="10" font-family="'Arial Unicode MS','Arial'" text-anchor="middle">rechazar [antes del inicio, con enlace]</text>
+   </a>
+   <a target="_parent" xlink:href="#2161092F-2F49-4E59-B22A-44939641C43B">
+      <defs>
+         <linearGradient id="Gradient1" x1="0%" x2="100%" y1="0%" y2="100%" gradientUnits="objectBoundingBox">
+            <stop offset="5%" stop-color="#ffffff"/>
+            <stop offset="95%" stop-color="#c0ffff"/>
+         </linearGradient>
+      </defs>
+      <rect x="581" y="127" rx="4" ry="4" fill="url(#Gradient1)" width="80" height="34" stroke="#0080c0" stroke-width="1"/>
+      <text x="621" y="138" fill="#000000" font-size="10" font-family="'Arial Unicode MS','Arial'" text-anchor="middle">Programada</text>
+      <line x1="581" x2="661" y1="144" y2="144" stroke="#0080c0" stroke-width="1"/>
+   </a>
+   <a target="_parent" xlink:href="#95B65913-FCD0-478C-83E7-28C3EA4F35BE">
+      <defs>
+         <linearGradient id="Gradient2" x1="0%" x2="100%" y1="0%" y2="100%" gradientUnits="objectBoundingBox">
+            <stop offset="5%" stop-color="#ffffff"/>
+            <stop offset="95%" stop-color="#c0ffff"/>
+         </linearGradient>
+      </defs>
+      <rect x="581" y="393" rx="4" ry="4" fill="url(#Gradient2)" width="80" height="34" stroke="#0080c0" stroke-width="1"/>
+      <text x="621" y="404" fill="#000000" font-size="10" font-family="'Arial Unicode MS','Arial'" text-anchor="middle">Confirmada</text>
+      <line x1="581" x2="661" y1="410" y2="410" stroke="#0080c0" stroke-width="1"/>
+   </a>
+   <a target="_parent" xlink:href="#DBBAAEFA-FA11-4817-8B5C-B6260CF5E3FE">
+      <defs>
+         <linearGradient id="Gradient3" x1="0%" x2="100%" y1="0%" y2="100%" gradientUnits="objectBoundingBox">
+            <stop offset="5%" stop-color="#ffffff"/>
+            <stop offset="95%" stop-color="#c0ffff"/>
+         </linearGradient>
+      </defs>
+      <rect x="181" y="687" rx="4" ry="4" fill="url(#Gradient3)" width="80" height="34" stroke="#0080c0" stroke-width="1"/>
+      <text x="221" y="698" fill="#000000" font-size="10" font-family="'Arial Unicode MS','Arial'" text-anchor="middle">Cancelada</text>
+      <line x1="181" x2="261" y1="704" y2="704" stroke="#0080c0" stroke-width="1"/>
+   </a>
+   <a target="_parent" xlink:href="#29853124-7ECD-49D7-935F-C8C8801582A8">
+      <defs>
+         <linearGradient id="Gradient4" x1="0%" x2="100%" y1="0%" y2="100%" gradientUnits="objectBoundingBox">
+            <stop offset="5%" stop-color="#ffffff"/>
+            <stop offset="95%" stop-color="#c0ffff"/>
+         </linearGradient>
+      </defs>
+      <rect x="581" y="687" rx="4" ry="4" fill="url(#Gradient4)" width="80" height="34" stroke="#0080c0" stroke-width="1"/>
+      <text x="621" y="698" fill="#000000" font-size="10" font-family="'Arial Unicode MS','Arial'" text-anchor="middle">Atendida</text>
+      <line x1="581" x2="661" y1="704" y2="704" stroke="#0080c0" stroke-width="1"/>
+   </a>
+   <a target="_parent" xlink:href="#36C16EC8-660F-44B8-A9DB-1D160A6DA7B2">
+      <defs>
+         <linearGradient id="Gradient5" x1="0%" x2="100%" y1="0%" y2="100%" gradientUnits="objectBoundingBox">
+            <stop offset="5%" stop-color="#ffffff"/>
+            <stop offset="95%" stop-color="#c0ffff"/>
+         </linearGradient>
+      </defs>
+      <rect x="1047" y="687" rx="4" ry="4" fill="url(#Gradient5)" width="80" height="34" stroke="#0080c0" stroke-width="1"/>
+      <text x="1087" y="698" fill="#000000" font-size="10" font-family="'Arial Unicode MS','Arial'" text-anchor="middle">No asistió</text>
+      <line x1="1047" x2="1127" y1="704" y2="704" stroke="#0080c0" stroke-width="1"/>
+   </a>
+   <a target="_parent" xlink:href="#E75963D6-4297-4880-90C4-703CF8565526">
+      <defs>
+         <linearGradient id="Gradient6" x1="0%" x2="100%" y1="0%" y2="100%" gradientUnits="objectBoundingBox">
+            <stop offset="5%" stop-color="#c0c0c0"/>
+            <stop offset="95%" stop-color="#0080c0"/>
+         </linearGradient>
+      </defs>
+      <ellipse cx="354" cy="10" rx="8" ry="8" fill="url(#Gradient6)" stroke="#0080c0" stroke-width="1"/>
+   </a>
+   <a target="_parent" xlink:href="#D2644291-82BD-4950-B738-6EFE8152583C">
+      <ellipse cx="221" cy="797" rx="10" ry="10" fill="#ffffff" stroke="#0080c0" stroke-width="1"/>
+      <defs>
+         <linearGradient id="Gradient7" x1="0%" x2="100%" y1="0%" y2="100%" gradientUnits="objectBoundingBox">
+            <stop offset="5%" stop-color="#c0c0c0"/>
+            <stop offset="95%" stop-color="#0080c0"/>
+         </linearGradient>
+      </defs>
+      <ellipse cx="221" cy="797" rx="6" ry="6" fill="url(#Gradient7)" stroke="#0080c0" stroke-width="1"/>
+   </a>
+   <a target="_parent" xlink:href="#0BD3BB56-386A-4054-A865-60C3C8709106">
+      <ellipse cx="621" cy="797" rx="10" ry="10" fill="#ffffff" stroke="#0080c0" stroke-width="1"/>
+      <defs>
+         <linearGradient id="Gradient8" x1="0%" x2="100%" y1="0%" y2="100%" gradientUnits="objectBoundingBox">
+            <stop offset="5%" stop-color="#c0c0c0"/>
+            <stop offset="95%" stop-color="#0080c0"/>
+         </linearGradient>
+      </defs>
+      <ellipse cx="621" cy="797" rx="6" ry="6" fill="url(#Gradient8)" stroke="#0080c0" stroke-width="1"/>
+   </a>
+   <a target="_parent" xlink:href="#8093DBE4-0B36-4052-97BE-4484FA7803C6">
+      <ellipse cx="1087" cy="797" rx="10" ry="10" fill="#ffffff" stroke="#0080c0" stroke-width="1"/>
+      <defs>
+         <linearGradient id="Gradient9" x1="0%" x2="100%" y1="0%" y2="100%" gradientUnits="objectBoundingBox">
+            <stop offset="5%" stop-color="#c0c0c0"/>
+            <stop offset="95%" stop-color="#0080c0"/>
+         </linearGradient>
+      </defs>
+      <ellipse cx="1087" cy="797" rx="6" ry="6" fill="url(#Gradient9)" stroke="#0080c0" stroke-width="1"/>
+   </a>
+</svg>
