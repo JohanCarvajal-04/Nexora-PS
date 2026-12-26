@@ -1,0 +1,627 @@
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ igual 
+-------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ igual 
+-------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ igual 
+-------
+ 
+(1 row)
+
+ igual 
+-------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ igual 
+-------
+ 
+(1 row)
+
+ igual 
+-------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+ igual 
+-------
+ 
+(1 row)
+
+ probar 
+--------
+ 
+(1 row)
+
+  n  |                                 prueba                                  |              esperado              |              obtenido              |  r   
+-----+-------------------------------------------------------------------------+------------------------------------+------------------------------------+------
+   1 | nombre_usuario unico                                                    | 23505:uq_usuario_nombre_usuario    | 23505:uq_usuario_nombre_usuario    | PASA
+   2 | identificacion de paciente unica                                        | 23505:uq_paciente_identificacion   | 23505:uq_paciente_identificacion   | PASA
+   3 | MEDICO.id_usuario unico                                                 | 23505:uq_medico_id_usuario         | 23505:uq_medico_id_usuario         | PASA
+   4 | duracion por medico y tipo                                              | OK                                 | OK                                 | PASA
+   5 | duracion repetida                                                       | 23505:uq_duracion_medico_tipo      | 23505:uq_duracion_medico_tipo      | PASA
+   6 | sesion valida                                                           | OK                                 | OK                                 | PASA
+   7 | SESION.token_hash unico                                                 | 23505:uq_sesion_token_hash         | 23505:uq_sesion_token_hash         | PASA
+   8 | contacto alternativo                                                    | OK                                 | OK                                 | PASA
+   9 | un solo contacto por paciente                                           | 23505:uq_contacto_paciente         | 23505:uq_contacto_paciente         | PASA
+  10 | estado de usuario fuera de catalogo                                     | 23514:ck_usuario_estado            | 23514:ck_usuario_estado            | PASA
+  11 | duracion positiva                                                       | 23514:ck_duracion_minutos          | 23514:ck_duracion_minutos          | PASA
+  12 | dia de semana 1-7                                                       | 23514:ck_horario_dia               | 23514:ck_horario_dia               | PASA
+  13 | hora_inicio < hora_fin                                                  | 23514:ck_horario_rango             | 23514:ck_horario_rango             | PASA
+  14 | franja superpuesta                                                      | 23P01:ex_horario_sin_superposicion | 23P01:ex_horario_sin_superposicion | PASA
+  15 | sesion: ultimo uso antes de emision                                     | 23514:ck_sesion_cronologia         | 23514:ck_sesion_cronologia         | PASA
+  16 | ausencia exige medico                                                   | 23514:ck_bloqueo_ambito            | 23514:ck_bloqueo_ambito            | PASA
+  17 | version inicial positiva                                                | 23514:ck_cita_version              | 23514:ck_cita_version              | PASA
+  18 | cita ordinaria (id 1 esperado)                                          | OK                                 | OK                                 | PASA
+  19 | cita superpuesta                                                        | 23P01:ex_cita_sin_superposicion    | 23P01:ex_cita_sin_superposicion    | PASA
+  20 | cita contigua                                                           | OK                                 | OK                                 | PASA
+  21 | otro medico, misma hora                                                 | OK                                 | OK                                 | PASA
+  22 | fuera de franja (hora local)                                            | 23514:tg_cita_validar_franja       | 23514:tg_cita_validar_franja       | PASA
+  23 | medico sin franjas                                                      | 23514:tg_cita_validar_franja       | 23514:tg_cita_validar_franja       | PASA
+  24 | ausencia del medico 1, 14-15h                                           | OK                                 | OK                                 | PASA
+  25 | cita en bloqueo                                                         | 23514:tg_cita_validar_bloqueo      | 23514:tg_cita_validar_bloqueo      | PASA
+  26 | solicitud pendiente no habilita                                         | 23514:tg_cita_validar_solicitud    | 23514:tg_cita_validar_solicitud    | PASA
+  27 | decidir sin autorizador                                                 | 23514:ck_solicitud_decision        | 23514:ck_solicitud_decision        | PASA
+  28 | decidir sin motivo                                                      | 23514:ck_solicitud_decision        | 23514:ck_solicitud_decision        | PASA
+  29 | autorizar                                                               | OK                                 | OK                                 | PASA
+  30 | sobrecupo con otro intervalo                                            | 23514:tg_cita_validar_solicitud    | 23514:tg_cita_validar_solicitud    | PASA
+  31 | sobrecupo sobre bloqueo                                                 | 23514:tg_cita_validar_bloqueo      | 23514:tg_cita_validar_bloqueo      | PASA
+  32 | sobrecupo autorizado superpuesto                                        | OK                                 | OK                                 | PASA
+  33 | autorizacion marcada como usada                                         | true                               | true                               | PASA
+  34 | autorizacion reutilizada                                                | 23514:tg_cita_validar_solicitud    | 23514:tg_cita_validar_solicitud    | PASA
+  35 | desmarcar uso no permite otra cita                                      | 23505:uq_cita_solicitud            | 23505:uq_cita_solicitud            | PASA
+  36 | reprogramar sobrecupo sobre cita activa                                 | 23P01:ex_cita_sin_superposicion    | 23P01:ex_cita_sin_superposicion    | PASA
+  37 | reprogramar sobrecupo a hueco libre                                     | OK                                 | OK                                 | PASA
+  38 | ordinaria sobre un sobrecupo                                            | 23P01:ex_cita_sin_superposicion    | 23P01:ex_cita_sin_superposicion    | PASA
+  39 | enlace de version inexistente                                           | 23514:tg_enlace_validar            | 23514:tg_enlace_validar            | PASA
+  40 | enlace vence despues del inicio                                         | 23514:tg_enlace_validar            | 23514:tg_enlace_validar            | PASA
+  41 | enlace vigente                                                          | OK                                 | OK                                 | PASA
+  42 | segundo enlace misma cita y version                                     | 23505                              | 23505                              | PASA
+  43 | ENLACE.token_hash unico                                                 | 23505:uq_enlace_token_hash         | 23505:uq_enlace_token_hash         | PASA
+  44 | enlace de la cita 2                                                     | OK                                 | OK                                 | PASA
+  45 | notificacion con enlace de otra cita                                    | 23503:fk_notificacion_enlace       | 23503:fk_notificacion_enlace       | PASA
+  46 | notificacion con cita inexistente                                       | 23503:fk_notificacion_enlace       | 23503:fk_notificacion_enlace       | PASA
+  47 | notificaciones correctas                                                | OK                                 | OK                                 | PASA
+  48 | notificacion duplicada                                                  | 23505:uq_notificacion_enlace_tipo  | 23505:uq_notificacion_enlace_tipo  | PASA
+  49 | confirmar cambiando version                                             | 23514:tg_cita_validar_version      | 23514:tg_cita_validar_version      | PASA
+  50 | confirmar conserva version                                              | OK                                 | OK                                 | PASA
+  51 | confirmar no revoca el enlace                                           | Vigente                            | Vigente                            | PASA
+  52 | reprogramar sin subir version                                           | 23514:tg_cita_validar_version      | 23514:tg_cita_validar_version      | PASA
+  53 | reprogramar                                                             | OK                                 | OK                                 | PASA
+  54 | reprogramar revoca enlace                                               | Revocado                           | Revocado                           | PASA
+  55 | reprogramar cancela envios pendientes                                   | 0                                  | 0                                  | PASA
+  56 | enlace nuevo para la version 2                                          | OK                                 | OK                                 | PASA
+  57 | cancelar sin motivo                                                     | 23514:ck_cita_cancelacion          | 23514:ck_cita_cancelacion          | PASA
+  58 | rechazo del paciente: marca enlace Usado y cancela                      | OK                                 | OK                                 | PASA
+  59 | cancelar por rechazo conserva el enlace Usado                           | Usado/Rechazar                     | Usado/Rechazar                     | PASA
+  60 | cancelar cancela envios pendientes                                      | 0                                  | 0                                  | PASA
+  61 | cancelada libera el intervalo                                           | OK                                 | OK                                 | PASA
+  62 | reactivar cita cancelada                                                | 23514:tg_cita_validar_estado       | 23514:tg_cita_validar_estado       | PASA
+  63 | cambiar la respuesta de un enlace Usado                                 | 23514:tg_enlace_consumo_unico      | 23514:tg_enlace_consumo_unico      | PASA
+  64 | reabrir un enlace Usado                                                 | 23514:tg_enlace_consumo_unico      | 23514:tg_enlace_consumo_unico      | PASA
+  65 | revocar un enlace Usado                                                 | 23514:tg_enlace_consumo_unico      | 23514:tg_enlace_consumo_unico      | PASA
+  66 | responder un enlace Revocado                                            | 23514:tg_enlace_consumo_unico      | 23514:tg_enlace_consumo_unico      | PASA
+  67 | enlace Usado: UPDATE sin cambios (JPA)                                  | OK                                 | OK                                 | PASA
+  68 | enlace sin id_clave                                                     | 23502                              | 23502                              | PASA
+  69 | dos citas para rechazar tras confirmar                                  | OK                                 | OK                                 | PASA
+  70 | sus enlaces                                                             | OK                                 | OK                                 | PASA
+  71 | confirmar ambas                                                         | OK                                 | OK                                 | PASA
+  72 | rechazar tras confirmar cambiando ademas el token                       | 23514:tg_enlace_consumo_unico      | 23514:tg_enlace_consumo_unico      | PASA
+  73 | rechazar tras confirmar                                                 | OK                                 | OK                                 | PASA
+  74 | confirmar tras rechazar                                                 | 23514:tg_enlace_consumo_unico      | 23514:tg_enlace_consumo_unico      | PASA
+  75 | reprogramar la otra cita confirmada                                     | OK                                 | OK                                 | PASA
+  76 | rechazar con el enlace de la version anterior                           | 23514:tg_enlace_consumo_unico      | 23514:tg_enlace_consumo_unico      | PASA
+  77 | evento de paciente sin usuario, JSON > 500 caracteres                   | OK                                 | OK                                 | PASA
+  78 | actor Usuario sin id_usuario                                            | 23514:ck_historial_actor_usuario   | 23514:ck_historial_actor_usuario   | PASA
+  79 | eventos de afectacion y reenvio                                         | OK                                 | OK                                 | PASA
+  80 | evento fuera de catalogo                                                | 23514:ck_historial_tipo_evento     | 23514:ck_historial_tipo_evento     | PASA
+  81 | historial: UPDATE                                                       | 23001                              | 23001                              | PASA
+  82 | historial: DELETE                                                       | 23001                              | 23001                              | PASA
+  83 | historial: TRUNCATE                                                     | 23001                              | 23001                              | PASA
+  84 | borrar cita con dependientes                                            | 23001                              | 23001                              | PASA
+  85 | intento exitoso sin destino                                             | 23514:ck_intento_destino           | 23514:ck_intento_destino           | PASA
+  86 | alerta de bloqueo                                                       | OK                                 | OK                                 | PASA
+  87 | alerta de envio                                                         | OK                                 | OK                                 | PASA
+  88 | tipo que no corresponde al origen                                       | 23514:ck_alerta_origen             | 23514:ck_alerta_origen             | PASA
+  89 | alerta sin origen                                                       | 23514:ck_alerta_origen             | 23514:ck_alerta_origen             | PASA
+  90 | intento de otra cita                                                    | 23514:tg_alerta_validar            | 23514:tg_alerta_validar            | PASA
+  91 | bloqueo que no afecta a la cita                                         | 23514:tg_alerta_validar            | 23514:tg_alerta_validar            | PASA
+  92 | reprogramar cita afectada y resolver alerta (UPDATE completo, como JPA) | OK                                 | OK                                 | PASA
+  93 | cita que nace Confirmada                                                | 23514:tg_cita_validar_estado       | 23514:tg_cita_validar_estado       | PASA
+  94 | cita nueva para transiciones                                            | OK                                 | OK                                 | PASA
+  95 | Programada a Confirmada                                                 | OK                                 | OK                                 | PASA
+  96 | Confirmada a Programada sin reprogramar                                 | 23514:tg_cita_validar_estado       | 23514:tg_cita_validar_estado       | PASA
+  97 | Confirmada a Programada reprogramando                                   | OK                                 | OK                                 | PASA
+  98 | Programada a Atendida                                                   | OK                                 | OK                                 | PASA
+  99 | Atendida a Cancelada                                                    | 23514:tg_cita_validar_estado       | 23514:tg_cita_validar_estado       | PASA
+ 100 | Atendida a No asistio                                                   | 23514:tg_cita_validar_estado       | 23514:tg_cita_validar_estado       | PASA
+ 101 | reprogramar cita Atendida                                               | 23514:tg_cita_validar_estado       | 23514:tg_cita_validar_estado       | PASA
+ 102 | FK sin indice de apoyo                                                  | 0                                  | 0                                  | PASA
+ 103 | sobrecupo autorizado fuera de franja                                    | 23514:tg_cita_validar_franja       | 23514:tg_cita_validar_franja       | PASA
+(103 rows)
+
+ total | pasan 
+-------+-------
+   103 |   103
+(1 row)
+
