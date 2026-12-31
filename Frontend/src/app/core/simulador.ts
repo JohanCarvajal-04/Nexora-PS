@@ -72,12 +72,6 @@ function construirFila(
         detalle: v['tipoIdentificacion'] + ' ••••' + v['numeroIdentificacion'].slice(-4),
         estado: v['correo'] ? '' : 'Contacto pendiente',
       };
-    case 'bloqueos':
-      return {
-        ...fila,
-        titulo: v['tipo'] + ' · ' + (v['medico'] || 'General'),
-        detalle: v['desde'] + ' — ' + v['hasta'],
-      };
     case 'agenda':
       return {
         ...fila,
@@ -100,11 +94,7 @@ export const simular: HttpInterceptorFn = (peticion, siguiente) => {
   )
     return siguiente(peticion);
   const [recurso, id] = peticion.url.slice(8).split('/');
-  if (
-    !['enlaces', 'pacientes', 'agenda', 'bloqueos', 'excepciones', 'alertas', 'reportes'].includes(
-      recurso,
-    )
-  )
+  if (!['enlaces', 'pacientes', 'agenda', 'excepciones', 'alertas', 'reportes'].includes(recurso))
     return siguiente(peticion);
   const v = peticion.body as Record<string, string>;
   if (recurso === 'enlaces') {

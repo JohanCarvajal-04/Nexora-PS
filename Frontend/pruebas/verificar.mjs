@@ -116,6 +116,7 @@ for (const ruta of [
   'usuarios/roles',
   'medicos',
   'especialidades',
+  'bloqueos',
 ]) {
   test('No intercepta solicitudes reales a ' + ruta, () => {
     const respuesta = simular(new HttpRequest('GET', '/api/v1/' + ruta), () => 'real');

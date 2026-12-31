@@ -40,13 +40,22 @@ export const routes: Routes = [
         canActivate: [conRol],
         data: { roles: ['Administrador'] },
       },
-      ...MENU.filter((o) => !['cuentas', 'medicos', 'horarios'].includes(o.ruta)).map((o) => ({
-        path: o.ruta,
-        loadComponent: () => import('./shared/components/panel/panel').then((m) => m.Panel),
+      {
+        path: 'bloqueos',
+        loadComponent: () => import('./features/bloqueos/bloqueos').then((m) => m.Bloqueos),
         canDeactivate: [hayCambios],
         canActivate: [conRol],
-        data: { ...o, recurso: o.ruta },
-      })),
+        data: { roles: ['Administrador'] },
+      },
+      ...MENU.filter((o) => !['cuentas', 'medicos', 'horarios', 'bloqueos'].includes(o.ruta)).map(
+        (o) => ({
+          path: o.ruta,
+          loadComponent: () => import('./shared/components/panel/panel').then((m) => m.Panel),
+          canDeactivate: [hayCambios],
+          canActivate: [conRol],
+          data: { ...o, recurso: o.ruta },
+        }),
+      ),
     ],
   },
   { path: '**', redirectTo: '' },

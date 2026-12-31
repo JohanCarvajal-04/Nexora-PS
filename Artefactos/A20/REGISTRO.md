@@ -104,9 +104,41 @@ Las horas son de Ecuador. Si no hay intervalos, `motivo` trae el texto para most
 | RF-10, RN-06 | Un médico recibe 403 al consultar la disponibilidad de otro | Pasa |
 | RN-02 | Con los datos ficticios, 749 intervalos de 15 días: la base aceptó una cita en cada uno | Pasa |
 
-84 pruebas de la API ([salida](pruebas_API_2026-12-31.txt)). La web no cambió.
+84 pruebas de la API. La web no cambió.
+
+## 31/12/2026. Cuarta parte: bloqueos y citas afectadas
+
+**Hecho**
+- API de feriados, cierres y ausencias según el SD-03 del A12.
+- Pantalla «Bloqueos». Reemplaza la de datos simulados.
+- Al guardar un bloqueo se crea una alerta `CitaAfectada` y un evento `Afectacion` por cada cita Programada o Confirmada que cruza.
+- Las citas no se cancelan ni se mueven (RN-08).
+
+| Ruta | Rol |
+|---|---|
+| GET `/api/v1/bloqueos` (vigentes y futuros) o `?pasados=true` | Administrador |
+| POST `/api/v1/bloqueos` | Administrador |
+| PATCH `/api/v1/bloqueos/{id}` (fechas y motivo) | Administrador |
+
+**Decisiones aplicadas, por confirmar con el grupo**
+1. Un bloqueo se corrige cambiando fechas o motivo. No se borra ni se anula. El tipo y el médico no cambian.
+2. El A20 crea las alertas de citas afectadas. Si una corrección libera una cita, su alerta queda Resuelta.
+
+**Pruebas**
+
+| Requisito | Qué se probó | Resultado |
+|---|---|---|
+| RF-09 | La ausencia afecta solo a su médico; el feriado, a todos | Pasa |
+| RF-20 (a) | Un bloqueo sobre tres citas activas muestra las tres | Pasa |
+| RF-20 (b) | Alerta visible para recepción y médico | Falta: la alerta se guarda, pero no hay pantalla que la muestre |
+| RN-08 | Las citas afectadas conservan su estado y su versión | Pasa |
+| SD-03 | Una cita que se guardaba a la vez que el bloqueo quedó marcada | Pasa |
+| SD-03 | Diez correcciones simultáneas no repiten la alerta | Pasa |
+
+97 pruebas de la API ([salida](pruebas_API_2026-12-31.txt)), 32 de la web y 30 de `verificar`. También se revisó en el navegador, en escritorio y móvil, con datos ficticios.
 
 **Pendiente**
-- Bloqueos y citas afectadas: pantalla y API.
+- Pantalla de alertas para recepción y médico, con acceso a reprogramar (RF-20 b). Sin responsable en el cronograma.
+- Aviso de citas que quedan fuera al desactivar un médico o cambiar una franja: espera la decisión 3 del grupo.
 - En el A18: impedir o avisar cuando se cambia el rol de una cuenta ya vinculada a un médico.
 - Revisión técnica formal.
