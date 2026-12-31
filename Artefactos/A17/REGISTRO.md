@@ -16,7 +16,7 @@ Responsable: Alejandro Pallo. Plazo en el cronograma: 29/12/2026 al 01/01/2027.
 |---|---|---|
 | RF-01 (a) | Cada rol entra; clave mala, cuenta inexistente o inactiva dan el mismo error | Pasa |
 | RF-01 (b) | Después de salir, el mismo token recibe 401 | Pasa |
-| RF-02 (b) | Recepcionista y médico reciben 403 en `/api/usuarios`; sin token, 401 | Pasa |
+| RF-02 (b) | Recepcionista y médico reciben 403 en `/api/v1/usuarios`; sin token, 401 | Pasa |
 | RF-03 (c) | Una cuenta desactivada no entra ni continúa | Pasa |
 | RNF-04 | La base guarda la contraseña con bcrypt y del token solo la huella SHA-256 | Pasa |
 | RNF-12 | La sesión vence por inactividad y por duración | Pasa |
@@ -36,3 +36,9 @@ Responsable: Alejandro Pallo. Plazo en el cronograma: 29/12/2026 al 01/01/2027.
 - HTTPS (RNF-03), con el despliegue del A31.
 - Probar en la computadora de otro integrante.
 - Revisión técnica formal.
+
+**Ajuste a los Estándares de desarrollo v2.1 (31/12/2026)**
+- Carpetas `controller`, `service`, `repository` y `core`, `features` (ED-01, ED-02).
+- Checkstyle, ESLint y GitHub Actions (ED-06, ED-23).
+- Rutas con `/api/v1/` y documentación OpenAPI (ED-19). El A12 las muestra sin `/v1`.
+- Registro de accesos rechazados, sin datos de la persona (ED-20).

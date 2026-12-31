@@ -1,11 +1,11 @@
 import { Routes } from '@angular/router';
-import { MENU } from './nucleo/menu';
-import { conRol, conSesion, sinSesion } from './nucleo/sesion';
-import { Cuentas } from './paginas/cuentas';
-import { Inicio } from './paginas/inicio';
-import { Login } from './paginas/login';
-import { Marco } from './paginas/marco';
-import { Pendiente } from './paginas/pendiente';
+import { MENU } from './core/menu';
+import { conRol, conSesion, sinSesion } from './core/sesion';
+import { Cuentas } from './features/cuentas/cuentas';
+import { Inicio } from './features/inicio/inicio';
+import { Login } from './features/login/login';
+import { Marco } from './core/marco';
+import { Pendiente } from './features/pendiente/pendiente';
 
 export const routes: Routes = [
   { path: 'login', component: Login, canActivate: [sinSesion] },
@@ -26,7 +26,7 @@ export const routes: Routes = [
         path: o.ruta,
         component: Pendiente,
         canActivate: [conRol],
-        data: { roles: o.roles, titulo: o.titulo },
+        data: { ...o },
       })),
     ],
   },

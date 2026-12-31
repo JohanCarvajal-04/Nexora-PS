@@ -1,16 +1,18 @@
 package ec.edu.uteq.nexora;
 
+import static org.hamcrest.Matchers.containsString;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.jayway.jsonpath.JsonPath;
-import ec.edu.uteq.nexora.datos.EstadoUsuario;
-import ec.edu.uteq.nexora.datos.RolRepository;
-import ec.edu.uteq.nexora.datos.Usuario;
-import ec.edu.uteq.nexora.datos.UsuarioRepository;
+import ec.edu.uteq.nexora.repository.EstadoUsuario;
+import ec.edu.uteq.nexora.repository.RolRepository;
+import ec.edu.uteq.nexora.repository.Usuario;
+import ec.edu.uteq.nexora.repository.UsuarioRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -51,7 +53,7 @@ class AccesoTest {
     }
 
     private ResultActions login(String usuario, String clave) throws Exception {
-        return web.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+        return web.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"usuario\":\"%s\",\"clave\":\"%s\"}".formatted(usuario, clave)));
     }
 
@@ -73,7 +75,7 @@ class AccesoTest {
     void cadaRolEntraYRecuperaSuSesion(String usuario, String rol) throws Exception {
         login(usuario, CLAVE).andExpect(status().isOk())
                 .andExpect(jsonPath("$.rol").value(rol)).andExpect(jsonPath("$.expiracion").exists());
-        pedir("/api/auth/sesion", token(usuario)).andExpect(status().isOk())
+        pedir("/api/v1/auth/sesion", token(usuario)).andExpect(status().isOk())
                 .andExpect(jsonPath("$.usuario").value(usuario)).andExpect(jsonPath("$.rol").value(rol));
     }
 
@@ -88,51 +90,52 @@ class AccesoTest {
                 .andReturn().getResponse().getContentAsString();
         String cuentaInactiva = login("inactivo", CLAVE).andExpect(status().isUnauthorized())
                 .andReturn().getResponse().getContentAsString();
-        assertThat(claveMala).contains("Usuario o contraseña incorrectos").isEqualTo(sinCuenta).isEqualTo(cuentaInactiva);
+        assertThat(claveMala).contains("Usuario o contraseña incorrectos")
+                .isEqualTo(sinCuenta).isEqualTo(cuentaInactiva);
         assertThat(sql.queryForObject("select count(*) from nexora.sesion", Integer.class)).isZero();
     }
 
     @Test
     void datosIncompletosDan400() throws Exception {
         login("", CLAVE).andExpect(status().isBadRequest());
-        web.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON).content("{mal"))
+        web.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON).content("{mal"))
                 .andExpect(status().isBadRequest());
     }
 
     @Test
     void trasCerrarSesionElMismoTokenNoSirve() throws Exception {
         String token = token("recepcion");
-        web.perform(post("/api/auth/logout").header("Authorization", "Bearer " + token))
+        web.perform(post("/api/v1/auth/logout").header("Authorization", "Bearer " + token))
                 .andExpect(status().isNoContent());
         assertThat(estadoSesion()).isEqualTo("Cerrada");
-        pedir("/api/auth/sesion", token).andExpect(status().isUnauthorized());
+        pedir("/api/v1/auth/sesion", token).andExpect(status().isUnauthorized());
     }
 
     @Test
     void cerrarUnaSesionNoCierraLasDemas() throws Exception {
         String una = token("recepcion");
         String otra = token("recepcion");
-        web.perform(post("/api/auth/logout").header("Authorization", "Bearer " + una))
+        web.perform(post("/api/v1/auth/logout").header("Authorization", "Bearer " + una))
                 .andExpect(status().isNoContent());
-        pedir("/api/auth/sesion", otra).andExpect(status().isOk());
+        pedir("/api/v1/auth/sesion", otra).andExpect(status().isOk());
     }
 
     @Test
     void sinTokenOConTokenAlteradoDa401() throws Exception {
         String token = token("medico");
-        web.perform(get("/api/auth/sesion")).andExpect(status().isUnauthorized());
-        pedir("/api/auth/sesion", "basura").andExpect(status().isUnauthorized());
+        web.perform(get("/api/v1/auth/sesion")).andExpect(status().isUnauthorized());
+        pedir("/api/v1/auth/sesion", "basura").andExpect(status().isUnauthorized());
         int medio = token.length() - 10;
         char otro = token.charAt(medio) == 'A' ? 'B' : 'A';
-        pedir("/api/auth/sesion", token.substring(0, medio) + otro + token.substring(medio + 1))
+        pedir("/api/v1/auth/sesion", token.substring(0, medio) + otro + token.substring(medio + 1))
                 .andExpect(status().isUnauthorized());
     }
 
     @Test
     void soloElAdministradorLlegaAUsuarios() throws Exception {
-        pedir("/api/usuarios", token("recepcion")).andExpect(status().isForbidden());
-        pedir("/api/usuarios", token("medico")).andExpect(status().isForbidden());
-        pedir("/api/usuarios", token("administrador")).andExpect(status().isOk());
+        pedir("/api/v1/usuarios", token("recepcion")).andExpect(status().isForbidden());
+        pedir("/api/v1/usuarios", token("medico")).andExpect(status().isForbidden());
+        pedir("/api/v1/usuarios", token("administrador")).andExpect(status().isOk());
     }
 
     @Test
@@ -140,14 +143,14 @@ class AccesoTest {
         String token = token("administrador");
         sql.update("update nexora.usuario set id_rol = (select id_rol from nexora.rol where nombre = 'Médico') "
                 + "where nombre_usuario = 'administrador'");
-        pedir("/api/usuarios", token).andExpect(status().isForbidden());
+        pedir("/api/v1/usuarios", token).andExpect(status().isForbidden());
     }
 
     @Test
     void cuentaDesactivadaNoContinua() throws Exception {
         String token = token("medico");
         sql.update("update nexora.usuario set estado = 'Inactivo' where nombre_usuario = 'medico'");
-        pedir("/api/auth/sesion", token).andExpect(status().isUnauthorized());
+        pedir("/api/v1/auth/sesion", token).andExpect(status().isUnauthorized());
     }
 
     @Test
@@ -155,14 +158,14 @@ class AccesoTest {
         String inactiva = token("medico");
         sql.update("update nexora.sesion set fecha_emision = now() - interval '2 hours', "
                 + "fecha_ultimo_uso = now() - interval '31 minutes'");
-        pedir("/api/auth/sesion", inactiva).andExpect(status().isUnauthorized());
+        pedir("/api/v1/auth/sesion", inactiva).andExpect(status().isUnauthorized());
         assertThat(estadoSesion()).isEqualTo("Expirada");
 
         sql.update("delete from nexora.sesion");
         String vencida = token("medico");
         sql.update("update nexora.sesion set fecha_emision = now() - interval '9 hours', "
                 + "fecha_expiracion = now() - interval '1 minute'");
-        pedir("/api/auth/sesion", vencida).andExpect(status().isUnauthorized());
+        pedir("/api/v1/auth/sesion", vencida).andExpect(status().isUnauthorized());
     }
 
     @Test
@@ -172,5 +175,11 @@ class AccesoTest {
                 .hasSize(64).isNotEqualTo(token);
         assertThat(sql.queryForList("select credencial_derivada from nexora.usuario", String.class))
                 .allMatch(c -> c.startsWith("$2")).doesNotHaveDuplicates();
+    }
+
+    @Test
+    void publicaElContratoOpenApi() throws Exception {
+        web.perform(get("/v3/api-docs")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("/api/v1/usuarios/{id}")));
     }
 }
