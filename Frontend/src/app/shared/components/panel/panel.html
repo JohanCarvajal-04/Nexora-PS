@@ -77,11 +77,12 @@
           <h3 class="font-bold sm:col-span-2">Contacto alternativo opcional</h3>
         }
         @if (visible(campo)) {
-          <label
+          <label [for]="'campo-' + campo.clave"
             >{{ campo.nombre }} {{ campo.opcional ? '(opcional)' : '*' }}
             @if (campo.opciones) {
               <select
                 class="campo"
+                [id]="'campo-' + campo.clave"
                 [formControlName]="campo.clave"
                 [attr.aria-describedby]="campo.clave"
               >
@@ -93,6 +94,8 @@
             } @else if (campo.tipo === 'checkbox') {
               <input
                 type="checkbox"
+                [id]="'campo-' + campo.clave"
+                [attr.aria-describedby]="campo.clave"
                 [checked]="formulario.get(campo.clave)?.value === 'si'"
                 (change)="
                   formulario.get(campo.clave)?.setValue(casilla.checked ? 'si' : '');
@@ -104,6 +107,7 @@
               <input
                 class="campo"
                 [type]="campo.tipo || 'text'"
+                [id]="'campo-' + campo.clave"
                 [formControlName]="campo.clave"
                 [attr.maxlength]="campo.max ?? 80"
                 [attr.aria-describedby]="campo.clave"
