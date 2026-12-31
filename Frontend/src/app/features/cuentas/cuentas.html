@@ -59,7 +59,7 @@
         <div class="min-w-0 flex-1">
           <p class="truncate font-semibold text-texto">{{ c.usuario }}</p>
           <p class="mt-0.5 flex items-center gap-1.5 text-slate-600">
-            <svg [lucideIcon]="iconos[c.rol]" class="size-3.5"></svg>{{ c.rol }}
+            <svg [lucideIcon]="iconos[c.rol]" class="size-3.5 shrink-0"></svg>{{ c.rol }}
           </p>
         </div>
         @if (c.estado === 'ACTIVO') {
