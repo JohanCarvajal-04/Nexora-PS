@@ -1,0 +1,43 @@
+# A14. Se usa junto con docker-compose.yml (ver BD/README.md):
+# docker compose -f docker-compose.yml -f docker-compose.bd.yml up -d --build
+
+x-bd: &bd
+  image: postgres:18.7
+  entrypoint: ["bash", "/bd/bd.sh"]
+  environment: &entorno
+    PGHOST: db
+    PGDATABASE: ${DB_NAME}
+    PGUSER: ${DB_USER}
+    PGPASSWORD: ${DB_PASSWORD}
+    DB_API_USER: ${DB_API_USER:-nexora_api}
+    DB_API_PASSWORD: ${DB_API_PASSWORD:?Agrega DB_API_PASSWORD a tu .env}
+    TZ: America/Guayaquil
+  volumes:
+    - ./BD:/bd
+    - ./Backend/src/main/resources/db/migration:/migraciones:ro
+
+services:
+  # Crea el usuario de la API y termina; es normal verlo como "Exited (0)"
+  usuario-api:
+    <<: *bd
+    command: usuario-api
+    depends_on:
+      flyway:
+        condition: service_completed_successfully
+
+  api:
+    environment:
+      DB_USER: ${DB_API_USER:-nexora_api}
+      DB_PASSWORD: ${DB_API_PASSWORD}
+    depends_on:
+      usuario-api:
+        condition: service_completed_successfully
+
+  # Tareas a pedido: docker compose ... run --rm bd <tarea>
+  bd:
+    <<: *bd
+    command: ayuda
+    profiles: ["bd"]
+    depends_on:
+      db:
+        condition: service_healthy

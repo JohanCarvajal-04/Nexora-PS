@@ -1,0 +1,36 @@
+Respaldo creado: BD/respaldos/nexora_20261231_083029.dump (131371 bytes)
+Restaurado BD/respaldos/nexora_20261231_083029.dump en la base nexora_temporal_1798723829_14305
+nexora.alerta|3|78bde4c4d9225c203a4b381ff229923f
+nexora.bloqueo|2|be40553385c99a294fc80306f670a5e7
+nexora.cita|16|5b55468c466291e37ea880eab26d4deb
+nexora.contacto_alternativo|3|6f94000d167b18bb3a972ab9f22846a1
+nexora.duracion_consulta|8|82aa27ffe581b64d082b5340357d467c
+nexora.enlace_confirmacion|17|4bfb32c615a1881b1c7fa6d8dab0dd2e
+nexora.especialidad|3|79bbd75bec826de908f158d5cc576d33
+nexora.historial_cita|29|4a6adb2bd29386a51c95dd884f8a21f3
+nexora.horario_atencion|21|89122179027056d9a9bf864253066822
+nexora.intento_envio|20|f75a66c212736c31afee84e9fbad898c
+nexora.medico|4|f1528a969b7f20b9f1f2d8ec27dd91d1
+nexora.notificacion|24|3805a59582c4ab38f711d921614f2f7e
+nexora.paciente|12|945f4d51c89b6b1c00edd7029a0e80bd
+nexora.rol|3|a20c41658c78640f31142e513ef0a086
+nexora.sesion|0|d41d8cd98f00b204e9800998ecf8427e
+nexora.solicitud_excepcional|3|59fcd3b5030137a4236fc0dcdb0e2ee5
+nexora.tipo_consulta|2|a342a1bee8d68b1c1b08592f4e21e9c4
+nexora.usuario|6|ebe9771b92d328ca372b72b789f6a90a
+public.flyway_schema_history|3|581ef94d8cfd2d4f92ac724c7f0d3fa2
+restricciones|207|83536d0d35de64d1e31367300f771023
+indices|63|4b340bb242f1da96b711d6a2dadfe458
+triggers|8|3e8ccdac404daae0960e0456cda58415
+funciones|7|eeb4e327bd7ea88f4ecc78a8df0be711
+permisos|177|42e1b588c055eb7792764c7f661381fa
+IGUALES: nexora y nexora_temporal_1798723829_14305
+salida=0
+
+--- Recuperacion: restaurar y encender con DB_NAME=nexora_restaurada
+Restaurado BD/respaldos/nexora_20261231_083029.dump en la base nexora_restaurada
+encendido: 0
+Current version of schema "public": 3
+Schema "public" is up to date. No migration necessary.
+admin entra: 200 {"usuario":"admin.prueba","rol":"Administrador"}
+lista cuentas: 200 (6 cuentas)

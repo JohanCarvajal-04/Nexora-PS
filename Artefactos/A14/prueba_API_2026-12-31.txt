@@ -1,0 +1,9 @@
+API con nexora_api, PostgreSQL 18.7, 2026-12-31
+admin entra: 200 {"usuario":"admin.prueba","rol":"Administrador"}
+lista cuentas: 200 (6 cuentas)
+crea cuenta: 201
+desactiva cuenta: 200 {"id":7,"usuario":"cuenta.4138","rol":"Recepcionista","estado":"INACTIVO"}
+recepcion ve cuentas: 403
+medico entra: 200 {"usuario":"medico.vega","rol":"Médico"}
+medico inactivo: 401
+admin sale: 204; mismo token: 401

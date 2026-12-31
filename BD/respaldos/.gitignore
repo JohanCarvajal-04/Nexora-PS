@@ -1,0 +1,3 @@
+# Los respaldos contienen datos personales: no se suben al Git.
+*
+!.gitignore
