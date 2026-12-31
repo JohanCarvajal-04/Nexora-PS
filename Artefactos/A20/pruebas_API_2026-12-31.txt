@@ -1,6 +1,7 @@
 [INFO] You have 0 Checkstyle violations.
-[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 74.23 s -- in ec.edu.uteq.nexora.AccesoTest
-[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.42 s -- in ec.edu.uteq.nexora.CuentasTest
-[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.83 s -- in ec.edu.uteq.nexora.MedicosTest
-[INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 83.14 s -- in ec.edu.uteq.nexora.AccesoTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.157 s -- in ec.edu.uteq.nexora.CuentasTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.844 s -- in ec.edu.uteq.nexora.HorariosTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.178 s -- in ec.edu.uteq.nexora.MedicosTest
+[INFO] Tests run: 65, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS

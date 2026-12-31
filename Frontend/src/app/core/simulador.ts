@@ -63,7 +63,7 @@ function construirFila(
 ): Registro {
   const persona = [v['nombres'], v['apellidos']].join(' ').trim();
   const medico = v['medico'] || 'Mi agenda';
-  const hora = [v['fecha'] || v['dia'], v['inicio'], v['fin']].join(' · ');
+  const hora = [v['fecha'], v['inicio'], v['fin']].join(' · ');
   const fila = { id, valores: v, titulo: persona || medico, detalle: hora, estado: v['estado'] };
   switch (recurso) {
     case 'pacientes':
@@ -101,16 +101,9 @@ export const simular: HttpInterceptorFn = (peticion, siguiente) => {
     return siguiente(peticion);
   const [recurso, id] = peticion.url.slice(8).split('/');
   if (
-    ![
-      'enlaces',
-      'pacientes',
-      'agenda',
-      'horarios',
-      'bloqueos',
-      'excepciones',
-      'alertas',
-      'reportes',
-    ].includes(recurso)
+    !['enlaces', 'pacientes', 'agenda', 'bloqueos', 'excepciones', 'alertas', 'reportes'].includes(
+      recurso,
+    )
   )
     return siguiente(peticion);
   const v = peticion.body as Record<string, string>;

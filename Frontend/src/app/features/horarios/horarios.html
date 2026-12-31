@@ -1,0 +1,205 @@
+<h1 class="text-3xl font-bold tracking-tight text-texto">Horarios</h1>
+<p class="mt-1.5 text-slate-600">Define cuándo atiende cada médico y cuánto dura cada consulta.</p>
+
+<app-aviso tipo="exito" class="mt-5 empty:hidden" [texto]="aviso()" />
+<app-aviso tipo="error" class="mt-2 empty:hidden" [texto]="fallo()" />
+
+<div class="mt-5 max-w-md text-sm font-semibold text-slate-800">
+  <label for="horario-medico">Médico</label>
+  <select id="horario-medico" class="campo" #lista (change)="elegir(lista)">
+    <option value="" disabled selected>
+      {{ medicos() || fallo() ? 'Elige un médico' : 'Cargando médicos…' }}
+    </option>
+    @for (m of medicos(); track m.id) {
+      <option [value]="m.id">
+        {{ m.apellidos }}, {{ m.nombres }}{{ m.estado === 'INACTIVO' ? ' (inactivo)' : '' }}
+      </option>
+    }
+  </select>
+  @if (medicos()?.length === 0) {
+    <p class="mt-2 font-normal text-slate-600">Primero registra un médico en Médicos.</p>
+  }
+</div>
+
+@if (franjas()) {
+  @if (falta(); as f) {
+    <p class="mt-5 flex gap-2 rounded-xl bg-amber-50 p-3 text-sm text-alerta">
+      <svg lucideInfo class="mt-0.5 size-4 shrink-0"></svg>
+      <span>Para ofrecer todas sus citas falta: {{ f }}.</span>
+    </p>
+  }
+
+  <section class="mt-5 overflow-hidden rounded-2xl border border-slate-200">
+    <header class="flex flex-wrap items-center gap-3 border-b border-slate-200 p-4">
+      <h2 class="mr-auto text-lg font-bold text-texto">Franjas de atención</h2>
+      @if (inactivas()) {
+        <button type="button" class="boton-claro" (click)="verInactivas.set(!verInactivas())">
+          {{ verInactivas() ? 'Ocultar inactivas' : 'Ver inactivas (' + inactivas() + ')' }}
+        </button>
+      }
+    </header>
+    <ul class="divide-y divide-slate-100">
+      @for (d of semana(); track d.dia) {
+        <li class="flex items-center gap-3 p-4 text-sm">
+          <h3 class="w-20 shrink-0 font-semibold text-texto">{{ d.nombre }}</h3>
+          <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+            @for (f of d.franjas; track f.id) {
+              <button
+                type="button"
+                class="rounded-xl px-3 py-2.5 font-semibold tabular-nums transition hover:ring-2 hover:ring-principal"
+                [class]="
+                  f.estado === 'ACTIVO'
+                    ? 'bg-acento text-principal'
+                    : 'bg-slate-100 text-slate-700 line-through'
+                "
+                [attr.aria-label]="
+                  'Editar ' +
+                  d.nombre +
+                  ' de ' +
+                  f.inicio +
+                  ' a ' +
+                  f.fin +
+                  (f.estado === 'ACTIVO' ? '' : ', inactiva')
+                "
+                (click)="abrir(d.dia, f)"
+              >
+                {{ f.inicio }} – {{ f.fin }}
+              </button>
+            } @empty {
+              <span class="text-slate-600">No atiende</span>
+            }
+          </div>
+          <button
+            type="button"
+            class="boton-icono"
+            [attr.aria-label]="'Agregar franja el ' + d.nombre"
+            (click)="abrir(d.dia)"
+          >
+            <svg lucidePlus class="size-5"></svg>
+          </button>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="mt-5 rounded-2xl border border-slate-200 p-4">
+    <h2 class="text-lg font-bold text-texto">Duración de las consultas</h2>
+    <div class="mt-3 grid gap-5 sm:grid-cols-2">
+      @for (d of duraciones(); track d.idTipo) {
+        <form
+          class="text-sm font-semibold text-slate-800"
+          (submit)="$event.preventDefault(); guardarDuracion(d)"
+        >
+          <label [for]="'duracion-' + d.idTipo">{{ d.tipo }} (minutos)</label>
+          <div class="mt-1.5 flex gap-2">
+            <input
+              [id]="'duracion-' + d.idTipo"
+              class="campo mt-0"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              max="1440"
+              [formControl]="d.control"
+              [attr.aria-describedby]="'error-duracion-' + d.idTipo"
+              [attr.aria-invalid]="(d.control.touched && d.control.invalid) || null"
+            />
+            <button
+              class="boton-claro"
+              [attr.aria-label]="'Guardar duración de ' + d.tipo"
+              [disabled]="guardando()"
+            >
+              Guardar
+            </button>
+          </div>
+          <span [id]="'error-duracion-' + d.idTipo" class="error-campo">{{
+            d.control.touched && d.control.invalid ? 'Escribe minutos enteros, de 1 a 1440.' : ''
+          }}</span>
+        </form>
+      }
+    </div>
+  </section>
+} @else if (elegido() && !fallo()) {
+  <p class="mt-5 text-sm text-slate-600">Cargando horarios…</p>
+}
+
+<dialog
+  #dialogo
+  (cancel)="$event.preventDefault(); descartar()"
+  aria-labelledby="titulo-franja"
+  class="m-auto w-[calc(100%-2rem)] max-w-lg rounded-3xl p-0 shadow-2xl backdrop:bg-texto/50 backdrop:backdrop-blur-sm"
+>
+  <form [formGroup]="formulario" (ngSubmit)="guardar()">
+    <header class="flex items-start justify-between gap-4 border-b border-slate-100 p-6">
+      <h2 id="titulo-franja" class="text-xl font-bold tracking-tight text-texto">
+        {{ editando() ? 'Editar franja' : 'Nueva franja' }}
+      </h2>
+      <button type="button" class="boton-icono" aria-label="Cerrar" (click)="descartar()">
+        <svg lucideX class="size-5"></svg>
+      </button>
+    </header>
+
+    <div class="flex flex-col gap-5 p-6">
+      <div class="text-sm font-semibold text-slate-800">
+        <label for="franja-dia">Día</label>
+        <select id="franja-dia" class="campo" formControlName="dia">
+          @for (d of dias; track d) {
+            <option [ngValue]="$index + 1">{{ d }}</option>
+          }
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="text-sm font-semibold text-slate-800">
+          <label for="franja-inicio">Desde</label>
+          <input
+            id="franja-inicio"
+            class="campo"
+            type="time"
+            formControlName="inicio"
+            aria-describedby="error-inicio"
+            [attr.aria-invalid]="(revisado() && formulario.controls.inicio.invalid) || null"
+          />
+          <span id="error-inicio" class="error-campo">{{
+            revisado() && formulario.controls.inicio.invalid ? 'Indica la hora inicial.' : ''
+          }}</span>
+        </div>
+        <div class="text-sm font-semibold text-slate-800">
+          <label for="franja-fin">Hasta</label>
+          <input
+            id="franja-fin"
+            class="campo"
+            type="time"
+            formControlName="fin"
+            aria-describedby="error-fin"
+            [attr.aria-invalid]="!!errorFin() || null"
+          />
+          <span id="error-fin" class="error-campo">{{ errorFin() }}</span>
+        </div>
+      </div>
+      @if (editando()) {
+        <label
+          class="flex cursor-pointer items-center justify-between gap-4 text-sm font-semibold text-slate-800"
+        >
+          Franja activa
+          <input
+            type="checkbox"
+            role="switch"
+            formControlName="activa"
+            class="relative h-6 w-11 cursor-pointer appearance-none rounded-full bg-slate-400 transition before:absolute before:top-0.5 before:left-0.5 before:size-5 before:rounded-full before:bg-white before:shadow before:transition checked:bg-principal checked:before:translate-x-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-principal"
+          />
+        </label>
+        <p class="flex gap-2 rounded-xl bg-amber-50 p-3 text-sm text-alerta">
+          <svg lucideInfo class="mt-0.5 size-4 shrink-0"></svg>
+          Las citas ya registradas no cambian.
+        </p>
+      }
+      <app-aviso tipo="error" class="empty:hidden" [texto]="error()" />
+    </div>
+
+    <footer class="flex justify-end gap-2 border-t border-slate-100 bg-slate-50 px-6 py-4">
+      <button type="button" class="boton-claro" (click)="descartar()">Cancelar</button>
+      <button class="boton" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando…' : 'Guardar' }}
+      </button>
+    </footer>
+  </form>
+</dialog>

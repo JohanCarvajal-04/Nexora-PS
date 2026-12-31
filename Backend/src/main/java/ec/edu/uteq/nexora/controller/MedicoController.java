@@ -1,16 +1,24 @@
 package ec.edu.uteq.nexora.controller;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import ec.edu.uteq.nexora.controller.EspecialidadController.EspecialidadDTO;
+import ec.edu.uteq.nexora.repository.DuracionConsultaRepository.DuracionPorTipo;
+import ec.edu.uteq.nexora.repository.EstadoHorario;
 import ec.edu.uteq.nexora.repository.EstadoMedico;
+import ec.edu.uteq.nexora.repository.HorarioAtencion;
 import ec.edu.uteq.nexora.repository.Medico;
 import ec.edu.uteq.nexora.repository.Usuario;
+import ec.edu.uteq.nexora.service.HorarioService;
 import ec.edu.uteq.nexora.service.MedicoService;
 import ec.edu.uteq.nexora.service.UsuarioAutenticado;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import java.time.LocalTime;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -26,12 +34,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Médicos: los gestiona el administrador; recepción consulta los activos (RF-07). */
+/** Médicos, franjas y duraciones: los gestiona el administrador (RF-07, RF-08; A12, SD-13). */
 @RestController
 @RequestMapping("/api/v1/medicos")
 @PreAuthorize("hasRole('ADMINISTRADOR')")
 class MedicoController {
     private static final String CON_TEXTO = "(?s).*\\S.*";
+    private static final String HORA = "HH:mm";
+    /** Una cita empieza y termina el mismo día. */
+    private static final int MINUTOS_DEL_DIA = 1440;
 
     record MedicoNuevo(
             @NotBlank @Size(max = 80) String nombres,
@@ -66,10 +77,42 @@ class MedicoController {
         }
     }
 
-    private final MedicoService medicos;
+    /** El día va de 1 (lunes) a 7 (domingo). */
+    record FranjaNueva(
+            @NotNull @Min(1) @Max(7) Integer dia,
+            @NotNull @JsonFormat(pattern = HORA) LocalTime inicio,
+            @NotNull @JsonFormat(pattern = HORA) LocalTime fin) {
+    }
 
-    MedicoController(MedicoService medicos) {
+    record CambioFranja(
+            @Min(1) @Max(7) Integer dia,
+            @JsonFormat(pattern = HORA) LocalTime inicio,
+            @JsonFormat(pattern = HORA) LocalTime fin,
+            EstadoHorario estado) {
+    }
+
+    record HorarioDTO(Long id, int dia, @JsonFormat(pattern = HORA) LocalTime inicio,
+                      @JsonFormat(pattern = HORA) LocalTime fin, EstadoHorario estado) {
+        static HorarioDTO de(HorarioAtencion h) {
+            return new HorarioDTO(h.getId(), h.getDiaSemana(), h.getHoraInicio(), h.getHoraFin(), h.getEstado());
+        }
+    }
+
+    record Minutos(@NotNull @Min(1) @Max(MINUTOS_DEL_DIA) Integer minutos) {
+    }
+
+    record DuracionDTO(Long idTipo, String tipo, Integer minutos) {
+        static DuracionDTO de(DuracionPorTipo d) {
+            return new DuracionDTO(d.idTipo(), d.tipo(), d.minutos());
+        }
+    }
+
+    private final MedicoService medicos;
+    private final HorarioService horarios;
+
+    MedicoController(MedicoService medicos, HorarioService horarios) {
         this.medicos = medicos;
+        this.horarios = horarios;
     }
 
     /** Recepción recibe solo los activos y sin su cuenta de acceso. */
@@ -101,5 +144,36 @@ class MedicoController {
     MedicoDTO vincularCuenta(@PathVariable Long id, @Valid @RequestBody VinculoCuenta v,
                              @AuthenticationPrincipal UsuarioAutenticado quien) {
         return MedicoDTO.de(medicos.vincularCuenta(id, v.idUsuario(), quien.idUsuario()));
+    }
+
+    @GetMapping("/{id}/horarios")
+    List<HorarioDTO> franjas(@PathVariable Long id) {
+        return horarios.listarFranjas(id).stream().map(HorarioDTO::de).toList();
+    }
+
+    @PostMapping("/{id}/horarios")
+    @ResponseStatus(HttpStatus.CREATED)
+    HorarioDTO agregarFranja(@PathVariable Long id, @Valid @RequestBody FranjaNueva f,
+                             @AuthenticationPrincipal UsuarioAutenticado quien) {
+        return HorarioDTO.de(horarios.agregarFranja(id, f.dia(), f.inicio(), f.fin(), quien.idUsuario()));
+    }
+
+    @PatchMapping("/{id}/horarios/{idHorario}")
+    HorarioDTO modificarFranja(@PathVariable Long id, @PathVariable Long idHorario,
+                               @Valid @RequestBody CambioFranja c,
+                               @AuthenticationPrincipal UsuarioAutenticado quien) {
+        return HorarioDTO.de(horarios.modificarFranja(id, idHorario, c.dia(), c.inicio(), c.fin(), c.estado(),
+                quien.idUsuario()));
+    }
+
+    @GetMapping("/{id}/duraciones")
+    List<DuracionDTO> duraciones(@PathVariable Long id) {
+        return horarios.listarDuraciones(id).stream().map(DuracionDTO::de).toList();
+    }
+
+    @PutMapping("/{id}/duraciones/{idTipo}")
+    DuracionDTO definirDuracion(@PathVariable Long id, @PathVariable Long idTipo, @Valid @RequestBody Minutos m,
+                                @AuthenticationPrincipal UsuarioAutenticado quien) {
+        return DuracionDTO.de(horarios.definirDuracion(id, idTipo, m.minutos(), quien.idUsuario()));
     }
 }

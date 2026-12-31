@@ -66,7 +66,7 @@ export const MENU: OpcionMenu[] = [
     lista: true,
     ruta: 'horarios',
     titulo: 'Horarios',
-    descripcion: 'Horas de atención y ausencias de los médicos.',
+    descripcion: 'Horas de atención y duración de las consultas.',
     icono: LucideClock,
     roles: ['Administrador'],
   },

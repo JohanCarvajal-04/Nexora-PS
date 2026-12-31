@@ -1,5 +1,4 @@
 import { PACIENTES } from './pacientes/pacientes';
-import { HORARIOS } from './horarios/horarios';
 import { BLOQUEOS } from './bloqueos/bloqueos';
 import { AGENDA } from './agenda/agenda';
 import { EXCEPCIONES } from './excepciones/excepciones';
@@ -8,7 +7,6 @@ import { REPORTES } from './reportes/reportes';
 import { Vista } from '../core/recursos';
 export const VISTAS: Record<string, Vista> = {
   pacientes: PACIENTES,
-  horarios: HORARIOS,
   bloqueos: BLOQUEOS,
   agenda: AGENDA,
   excepciones: EXCEPCIONES,
