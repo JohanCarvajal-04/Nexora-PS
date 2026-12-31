@@ -1,7 +1,9 @@
 [INFO] You have 0 Checkstyle violations.
-[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 83.14 s -- in ec.edu.uteq.nexora.AccesoTest
-[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.157 s -- in ec.edu.uteq.nexora.CuentasTest
-[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.844 s -- in ec.edu.uteq.nexora.HorariosTest
-[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.178 s -- in ec.edu.uteq.nexora.MedicosTest
-[INFO] Tests run: 65, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 65.86 s -- in ec.edu.uteq.nexora.AccesoTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.151 s -- in ec.edu.uteq.nexora.CuentasTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.892 s -- in ec.edu.uteq.nexora.DisponibilidadTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.027 s -- in ec.edu.uteq.nexora.HorariosTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.109 s -- in ec.edu.uteq.nexora.MedicosTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in ec.edu.uteq.nexora.service.IntervalosTest
+[INFO] Tests run: 84, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS

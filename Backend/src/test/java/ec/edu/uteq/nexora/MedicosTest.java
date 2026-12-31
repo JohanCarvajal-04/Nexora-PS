@@ -199,12 +199,11 @@ class MedicosTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"Recepcionista,200", "Médico,403"})
-    void losDemasRolesNoCambianMedicos(String rol, int alListar) throws Exception {
+    @ValueSource(strings = {"Recepcionista", "Médico"})
+    void losDemasRolesNoCambianMedicos(String rol) throws Exception {
         Long id = crearMedico("Valeria", "Ruiz", "ACTIVO");
         Long cuenta = crearCuenta("otra", rol, EstadoUsuario.ACTIVO);
         String token = token("otra");
-        enviar("GET", MEDICOS, token, "").andExpect(status().is(alListar));
         enviar("POST", MEDICOS, token, medico("A", "B", "ACTIVO")).andExpect(status().isForbidden());
         enviar("PATCH", MEDICOS + "/" + id, token, "{\"estado\":\"INACTIVO\"}").andExpect(status().isForbidden());
         enviar("PUT", MEDICOS + "/" + id + "/cuenta", token, "{\"idUsuario\":" + cuenta + "}")
@@ -212,6 +211,18 @@ class MedicosTest {
         enviar("GET", ESPECIALIDADES, token, "").andExpect(status().isForbidden());
         enviar("POST", ESPECIALIDADES, token, "{\"nombre\":\"Otra\"}").andExpect(status().isForbidden());
         enviar("GET", MEDICOS, null, "").andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void unMedicoSoloVeSuFicha() throws Exception {
+        Long suyo = crearMedico("Valeria", "Ruiz", "ACTIVO");
+        crearMedico("Esteban", "Alba", "ACTIVO");
+        Long cuenta = crearCuenta("vruiz", "Médico", EstadoUsuario.ACTIVO);
+        String token = token("vruiz");
+        enviar("GET", MEDICOS, token, "").andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(0)));
+        vincular(suyo, cuenta).andExpect(status().isOk());
+        enviar("GET", MEDICOS, token, "").andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].id").value(suyo)).andExpect(jsonPath("$[0].cuenta").value(nullValue()));
     }
 
     @Test

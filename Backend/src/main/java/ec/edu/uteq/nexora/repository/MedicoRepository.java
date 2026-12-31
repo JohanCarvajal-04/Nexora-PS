@@ -19,6 +19,8 @@ public interface MedicoRepository extends JpaRepository<Medico, Long> {
     @EntityGraph(attributePaths = {"especialidad", "usuario"})
     List<Medico> findByEstado(EstadoMedico estado, Sort orden);
 
+    boolean existsByIdAndUsuarioId(Long id, Long idUsuario);
+
     /** Hace esperar a otra transacción que cambie el mismo médico (A12, SD-13). */
     @Query(value = "select id_medico from nexora.medico where id_medico = :id for no key update", nativeQuery = true)
     Optional<Long> bloquear(Long id);

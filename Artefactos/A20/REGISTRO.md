@@ -61,15 +61,52 @@ Responsable: Johan Carvajal. Plazo en el cronograma: 02 al 06/01/2027.
 | RF-08 | Día, horas o minutos no válidos: 400 | Pasa |
 | RF-02 | Recepcionista y Médico reciben 403; sin sesión, 401 | Pasa |
 
-65 pruebas de la API ([salida](pruebas_API_2026-12-31.txt)), 27 de la web y 29 comprobaciones de `npm run verificar`. También se revisó en el navegador, en computadora y celular.
+65 pruebas de la API, 27 de la web y 29 comprobaciones de `npm run verificar`. También se revisó en el navegador, en computadora y celular.
 
 **Decisiones por confirmar con el grupo**
 - La duración va de 1 a 1440 minutos: una cita empieza y termina el mismo día. El SRS no fija un máximo.
 - Una franja no puede terminar a medianoche; lo más tarde es 23:59.
 - Al cambiar o desactivar una franja, las citas ya registradas no se tocan. La pantalla lo dice, pero todavía no cuenta cuántas quedan fuera.
 
+## 31/12/2026. Tercera parte: disponibilidad (solo API)
+
+**Hecho**
+- Intervalos disponibles según el SD-04 del A12, y lista de tipos de consulta.
+- Un médico puede pedir `GET /api/v1/medicos` y recibe solo su ficha. Así la web sabe cuál es su `id`.
+
+| Ruta | Rol |
+|---|---|
+| GET `/api/v1/medicos/{id}/disponibilidad?fecha=2027-01-11&tipo=1` | Recepcionista; Médico, solo la suya |
+| GET `/api/v1/tipos-consulta` | Los tres roles |
+
+```
+{"minutos": 30, "intervalos": [{"inicio": "2027-01-11T08:00", "fin": "2027-01-11T08:30"}], "motivo": null}
+```
+
+Las horas son de Ecuador. Si no hay intervalos, `motivo` trae el texto para mostrar.
+
+**Cómo se calcula**
+- Los intervalos van seguidos, desde el inicio de la franja o desde el fin de lo ocupado. No se ofrece uno que no cabe completo.
+- Se excluyen citas Programadas y Confirmadas, sobrecupos, bloqueos y horas pasadas.
+- Una cita no puede ocupar dos franjas contiguas, porque la base exige que quepa en una sola.
+
+**Para el A21**
+- La consulta no reserva. Al guardar la cita hay que volver a comprobar.
+- La base rechaza cruces, bloqueos y horas fuera de franja. No comprueba que el médico esté activo, que la fecha sea futura ni que la duración sea la configurada: eso lo debe hacer el servicio de citas.
+
+**Pruebas**
+
+| Requisito | Qué se probó | Resultado |
+|---|---|---|
+| RF-08 (b) | 30 y 45 minutos dan intervalos distintos | Pasa |
+| RF-09 | La ausencia afecta solo a su médico; el feriado, a todos | Pasa |
+| RF-10 | No salen intervalos ocupados, pasados ni bloqueados | Pasa |
+| RF-10, RN-06 | Un médico recibe 403 al consultar la disponibilidad de otro | Pasa |
+| RN-02 | Con los datos ficticios, 749 intervalos de 15 días: la base aceptó una cita en cada uno | Pasa |
+
+84 pruebas de la API ([salida](pruebas_API_2026-12-31.txt)). La web no cambió.
+
 **Pendiente**
-- Bloqueos, disponibilidad, citas afectadas y `GET /api/v1/tipos-consulta`, que usará el A21.
-- RF-08 (b): comprobar que 30 y 45 minutos dan intervalos distintos, junto con la disponibilidad.
+- Bloqueos y citas afectadas: pantalla y API.
 - En el A18: impedir o avisar cuando se cambia el rol de una cuenta ya vinculada a un médico.
 - Revisión técnica formal.

@@ -115,15 +115,21 @@ class MedicoController {
         this.horarios = horarios;
     }
 
-    /** Recepción recibe solo los activos y sin su cuenta de acceso. */
+    /** Recepción recibe solo los activos y un médico solo su ficha, ambos sin la cuenta de acceso. */
     @GetMapping
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'RECEPCIONISTA')")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'RECEPCIONISTA', 'MEDICO')")
     List<MedicoDTO> listar(@RequestParam(required = false) EstadoMedico estado,
                            @AuthenticationPrincipal UsuarioAutenticado quien) {
         if ("Administrador".equals(quien.rol())) {
             return medicos.listar(estado).stream().map(MedicoDTO::de).toList();
         }
-        return medicos.listar(EstadoMedico.ACTIVO).stream().map(m -> MedicoDTO.de(m).sinCuenta()).toList();
+        return medicos.listar(EstadoMedico.ACTIVO).stream()
+                .filter(m -> !"Médico".equals(quien.rol()) || esSuya(m, quien))
+                .map(m -> MedicoDTO.de(m).sinCuenta()).toList();
+    }
+
+    private static boolean esSuya(Medico m, UsuarioAutenticado quien) {
+        return m.getUsuario() != null && m.getUsuario().getId().equals(quien.idUsuario());
     }
 
     @PostMapping
