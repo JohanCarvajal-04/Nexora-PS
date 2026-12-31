@@ -1,6 +1,6 @@
 <div class="flex flex-wrap items-end justify-between gap-4">
   <div>
-    <h1 class="text-3xl font-bold tracking-tight text-texto">Médicos y cuentas</h1>
+    <h1 class="text-3xl font-bold tracking-tight text-texto">Cuentas</h1>
     <p class="mt-1.5 text-slate-600">Administra los accesos del personal.</p>
   </div>
   <button type="button" class="boton" (click)="abrir(null)">
@@ -93,6 +93,7 @@
 
 <dialog
   #dialogo
+  (cancel)="$event.preventDefault(); descartar()"
   aria-labelledby="titulo-cuenta"
   class="m-auto w-[calc(100%-2rem)] max-w-lg rounded-3xl p-0 shadow-2xl backdrop:bg-texto/50 backdrop:backdrop-blur-sm"
 >
@@ -104,7 +105,7 @@
         </h2>
         <p class="mt-1 text-sm text-slate-600">Asigna el perfil de acceso.</p>
       </div>
-      <button type="button" class="boton-icono" aria-label="Cerrar" (click)="cerrar()">
+      <button type="button" class="boton-icono" aria-label="Cerrar" (click)="descartar()">
         <svg lucideX class="size-5"></svg>
       </button>
     </header>
@@ -186,7 +187,7 @@
     </div>
 
     <footer class="flex justify-end gap-2 border-t border-slate-100 bg-slate-50 px-6 py-4">
-      <button type="button" class="boton-claro" (click)="cerrar()">Cancelar</button>
+      <button type="button" class="boton-claro" (click)="descartar()">Cancelar</button>
       <button class="boton" [disabled]="guardando()">
         {{ guardando() ? 'Guardando…' : 'Guardar' }}
       </button>

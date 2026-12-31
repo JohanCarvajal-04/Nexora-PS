@@ -24,10 +24,7 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "node_modules/@fontsource-variable/inter/index.css",
-              "src/styles.css"
-            ]
+            "styles": ["node_modules/@fontsource-variable/inter/index.css", "src/styles.css"]
           },
           "configurations": {
             "production": {
@@ -46,6 +43,9 @@
               "outputHashing": "all"
             },
             "development": {
+              "fileReplacements": [
+                { "replace": "src/entornos/entorno.ts", "with": "src/entornos/desarrollo.ts" }
+              ],
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true

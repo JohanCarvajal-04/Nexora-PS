@@ -6,11 +6,11 @@ import { LucideArrowRight, LucideEye, LucideEyeOff } from '@lucide/angular';
 import { finalize } from 'rxjs';
 import { Sesion } from '../../core/sesion';
 import { Aviso } from '../../shared/components/aviso';
-import { Marca } from '../../shared/components/marca';
+import { LogoNexora } from '../../shared/components/logo-nexora/logo-nexora';
 
 @Component({
   selector: 'app-login',
-  imports: [Aviso, LucideArrowRight, LucideEye, LucideEyeOff, Marca, ReactiveFormsModule],
+  imports: [Aviso, LucideArrowRight, LucideEye, LucideEyeOff, LogoNexora, ReactiveFormsModule],
   templateUrl: './login.html',
 })
 export class Login {
@@ -50,7 +50,10 @@ export class Login {
       .iniciar(usuario.trim(), clave)
       .pipe(finalize(() => this.enviando.set(false)))
       .subscribe({
-        next: () => this.router.navigateByUrl('/'),
+        next: () => {
+          this.formulario.controls.clave.reset();
+          this.router.navigateByUrl('/');
+        },
         error: (e: HttpErrorResponse) => {
           this.formulario.controls.clave.reset();
           this.revisado.set(false);

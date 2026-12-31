@@ -1,0 +1,21 @@
+<main class="mx-auto my-12 max-w-lg rounded-2xl bg-white p-8 shadow-sm">
+  <app-logo-nexora />
+  <h1 class="my-4 text-2xl font-bold">Asistencia a tu cita</h1>
+  @if (simulado) {
+    <p class="aviso">Enlace de prueba</p>
+  }
+  @if (cargando()) {
+    <p role="status">Consultando…</p>
+  } @else if (resultado().estado === 'valido') {
+    <p class="my-4">{{ resultado().detalle }}</p>
+    <div class="flex flex-wrap gap-4">
+      <button class="boton" (click)="enviar('confirmar')">Confirmar asistencia</button>
+      <button class="boton-claro" (click)="enviar('rechazar')">Rechazar cita</button>
+    </div>
+  } @else {
+    <p role="status">{{ mensajes[resultado().estado] ?? mensajes['invalido'] }}</p>
+    @if (resultado().estado === 'error') {
+      <button class="boton-claro" (click)="enviar()">Reintentar</button>
+    }
+  }
+</main>

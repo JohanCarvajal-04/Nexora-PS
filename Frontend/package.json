@@ -2,6 +2,7 @@
   "name": "nexora-web",
   "version": "0.1.0",
   "scripts": {
+    "verificar": "node pruebas/verificar.mjs",
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
