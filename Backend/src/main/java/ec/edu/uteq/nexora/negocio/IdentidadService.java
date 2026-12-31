@@ -1,6 +1,9 @@
 package ec.edu.uteq.nexora.negocio;
 
 import ec.edu.uteq.nexora.datos.EstadoSesion;
+import ec.edu.uteq.nexora.datos.EstadoUsuario;
+import ec.edu.uteq.nexora.datos.Rol;
+import ec.edu.uteq.nexora.datos.RolRepository;
 import ec.edu.uteq.nexora.datos.Sesion;
 import ec.edu.uteq.nexora.datos.SesionRepository;
 import ec.edu.uteq.nexora.datos.Usuario;
@@ -13,15 +16,19 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.HexFormat;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Inicio, validación y cierre de sesión del personal (A12, SD-01). */
+/** Sesiones (A12, SD-01) y cuentas del personal (A12, SD-15). */
 @Service
 public class IdentidadService {
     private final UsuarioRepository usuarios;
+    private final RolRepository roles;
     private final SesionRepository sesiones;
     private final PasswordEncoder codificador;
     private final JwtService jwt;
@@ -29,11 +36,12 @@ public class IdentidadService {
     private final Duration inactividad;
     private final String credencialFicticia;
 
-    public IdentidadService(UsuarioRepository usuarios, SesionRepository sesiones,
+    public IdentidadService(UsuarioRepository usuarios, RolRepository roles, SesionRepository sesiones,
                             PasswordEncoder codificador, JwtService jwt,
                             @Value("${nexora.sesion.duracion}") Duration duracion,
                             @Value("${nexora.sesion.inactividad}") Duration inactividad) {
         this.usuarios = usuarios;
+        this.roles = roles;
         this.sesiones = sesiones;
         this.codificador = codificador;
         this.jwt = jwt;
@@ -79,6 +87,57 @@ public class IdentidadService {
     @Transactional
     public void cerrarSesion(Long idSesion) {
         sesiones.terminar(idSesion, EstadoSesion.CERRADA);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Rol> listarRoles() {
+        return roles.findAll(Sort.by("nombre"));
+    }
+
+    @Transactional(readOnly = true)
+    public List<Usuario> listar() {
+        return usuarios.findAllByOrderByNombreUsuario();
+    }
+
+    @Transactional
+    public Usuario registrar(String nombreUsuario, String clave, String rol, EstadoUsuario estado) {
+        if (clave.getBytes(StandardCharsets.UTF_8).length > 72) {
+            throw new DatosNoValidosException("La contraseña es demasiado larga.");
+        }
+        Usuario usuario = new Usuario(nombreUsuario, codificador.encode(clave), buscarRol(rol), estado);
+        try {
+            return usuarios.saveAndFlush(usuario);
+        } catch (DataIntegrityViolationException e) {
+            throw new ConflictoException("El nombre de usuario ya existe.");
+        }
+    }
+
+    /** Cambia el rol o el estado. Si algo cambió, corta las sesiones abiertas de esa cuenta (RF-03). */
+    @Transactional
+    public Usuario modificar(Long id, String rol, EstadoUsuario estado, Long idQuienModifica) {
+        if (id.equals(idQuienModifica)) {
+            // Evita que el sistema se quede sin administrador.
+            throw new ConflictoException("No puede cambiar su propia cuenta.");
+        }
+        Usuario usuario = usuarios.findById(id)
+                .orElseThrow(() -> new NoEncontradoException("La cuenta no existe."));
+        String motivo = null;
+        if (rol != null && !rol.equals(usuario.getRol().getNombre())) {
+            usuario.setRol(buscarRol(rol));
+            motivo = "Cambio de rol";
+        }
+        if (estado != null && estado != usuario.getEstado()) {
+            usuario.setEstado(estado);
+            motivo = estado == EstadoUsuario.INACTIVO ? "Cuenta desactivada" : "Cuenta activada";
+        }
+        if (motivo != null) {
+            sesiones.revocarDeUsuario(id, motivo, Instant.now());
+        }
+        return usuario;
+    }
+
+    private Rol buscarRol(String nombre) {
+        return roles.findByNombre(nombre).orElseThrow(() -> new DatosNoValidosException("El rol no existe."));
     }
 
     private static String hash(String token) {

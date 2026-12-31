@@ -1,5 +1,6 @@
 package ec.edu.uteq.nexora.negocio;
 
+import ec.edu.uteq.nexora.datos.EstadoUsuario;
 import ec.edu.uteq.nexora.datos.RolRepository;
 import ec.edu.uteq.nexora.datos.Usuario;
 import ec.edu.uteq.nexora.datos.UsuarioRepository;
@@ -34,6 +35,6 @@ class PrimerAdministrador implements ApplicationRunner {
             return;
         }
         usuarios.save(new Usuario(usuario, codificador.encode(clave),
-                roles.findByNombre("Administrador").orElseThrow()));
+                roles.findByNombre("Administrador").orElseThrow(), EstadoUsuario.ACTIVO));
     }
 }

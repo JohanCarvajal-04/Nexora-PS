@@ -54,6 +54,8 @@ Quien ya tenía un `.env` del A16 debe agregarle `JWT_CLAVE` y `ADMIN_CLAVE`.
 
 - Toda ruta exige sesión. El rol se pide en el controlador: `@PreAuthorize("hasRole('RECEPCIONISTA')")`. Los roles son `ADMINISTRADOR`, `RECEPCIONISTA` y `MEDICO`.
 - Para saber quién hace la petición: `@AuthenticationPrincipal UsuarioAutenticado usuario`.
+- Para responder un error: lanzar `DatosNoValidosException` (400), `NoEncontradoException` (404) o `ConflictoException` (409) desde el servicio.
+- `UsuarioController` y la pantalla `cuentas` (A18) sirven de ejemplo completo.
 - Las enumeraciones se escriben como en `EstadoSesion`: nombre en mayúsculas (A10) y `@EnumeratedValue` con el texto que acepta la base (A9).
 
 **Web (`Frontend`, Angular 22 y Tailwind).** Crear el componente en `src/app/paginas` y ponerlo en `app.routes.ts` en lugar de `Pendiente`. El token se agrega solo.

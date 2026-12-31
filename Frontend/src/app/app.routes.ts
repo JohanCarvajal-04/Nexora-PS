@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { MENU } from './nucleo/menu';
 import { conRol, conSesion, sinSesion } from './nucleo/sesion';
+import { Cuentas } from './paginas/cuentas';
 import { Inicio } from './paginas/inicio';
 import { Login } from './paginas/login';
 import { Marco } from './paginas/marco';
@@ -14,8 +15,13 @@ export const routes: Routes = [
     canActivate: [conSesion],
     children: [
       { path: '', component: Inicio, pathMatch: 'full' },
-      // Cada módulo pone aquí su ruta, antes de esta línea, con su propio componente:
-      // { path: 'pacientes', component: Pacientes, canActivate: [conRol], data: { roles: [...] } }
+      // Cada módulo pone aquí su ruta, igual que esta, antes de las opciones pendientes.
+      {
+        path: 'cuentas',
+        component: Cuentas,
+        canActivate: [conRol],
+        data: { roles: ['Administrador'] },
+      },
       ...MENU.map((o) => ({
         path: o.ruta,
         component: Pendiente,

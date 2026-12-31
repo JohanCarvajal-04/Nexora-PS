@@ -7,6 +7,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.jayway.jsonpath.JsonPath;
+import ec.edu.uteq.nexora.datos.EstadoUsuario;
 import ec.edu.uteq.nexora.datos.RolRepository;
 import ec.edu.uteq.nexora.datos.Usuario;
 import ec.edu.uteq.nexora.datos.UsuarioRepository;
@@ -45,7 +46,8 @@ class AccesoTest {
     }
 
     private Usuario crear(String nombre, String rol) {
-        return usuarios.save(new Usuario(nombre, codificador.encode(CLAVE), roles.findByNombre(rol).orElseThrow()));
+        return usuarios.save(new Usuario(nombre, codificador.encode(CLAVE), roles.findByNombre(rol).orElseThrow(),
+                EstadoUsuario.ACTIVO));
     }
 
     private ResultActions login(String usuario, String clave) throws Exception {
@@ -78,7 +80,7 @@ class AccesoTest {
     @Test
     void credencialesMalasDanElMismoErrorEnTodosLosCasos() throws Exception {
         Usuario inactivo = crear("inactivo", "Recepcionista");
-        inactivo.desactivar();
+        inactivo.setEstado(EstadoUsuario.INACTIVO);
         usuarios.save(inactivo);
         String claveMala = login("medico", "otra").andExpect(status().isUnauthorized())
                 .andReturn().getResponse().getContentAsString();
@@ -130,8 +132,7 @@ class AccesoTest {
     void soloElAdministradorLlegaAUsuarios() throws Exception {
         pedir("/api/usuarios", token("recepcion")).andExpect(status().isForbidden());
         pedir("/api/usuarios", token("medico")).andExpect(status().isForbidden());
-        // 404 hasta que exista el controlador del A18; lo que importa es que pasa la seguridad.
-        pedir("/api/usuarios", token("administrador")).andExpect(status().isNotFound());
+        pedir("/api/usuarios", token("administrador")).andExpect(status().isOk());
     }
 
     @Test

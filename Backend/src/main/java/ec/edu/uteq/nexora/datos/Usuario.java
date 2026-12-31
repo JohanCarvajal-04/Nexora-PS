@@ -27,17 +27,18 @@ public class Usuario {
     private String credencialDerivada;
 
     @Enumerated(EnumType.STRING)
-    private EstadoUsuario estado = EstadoUsuario.ACTIVO;
+    private EstadoUsuario estado;
 
     private Instant fechaCreacion = Instant.now();
 
     protected Usuario() {
     }
 
-    public Usuario(String nombreUsuario, String credencialDerivada, Rol rol) {
+    public Usuario(String nombreUsuario, String credencialDerivada, Rol rol, EstadoUsuario estado) {
         this.nombreUsuario = nombreUsuario;
         this.credencialDerivada = credencialDerivada;
         this.rol = rol;
+        this.estado = estado;
     }
 
     public Long getId() {
@@ -60,7 +61,15 @@ public class Usuario {
         return estado == EstadoUsuario.ACTIVO;
     }
 
-    public void desactivar() {
-        estado = EstadoUsuario.INACTIVO;
+    public EstadoUsuario getEstado() {
+        return estado;
+    }
+
+    public void setRol(Rol rol) {
+        this.rol = rol;
+    }
+
+    public void setEstado(EstadoUsuario estado) {
+        this.estado = estado;
     }
 }
