@@ -72,8 +72,6 @@ function construirFila(
         detalle: v['tipoIdentificacion'] + ' ••••' + v['numeroIdentificacion'].slice(-4),
         estado: v['correo'] ? '' : 'Contacto pendiente',
       };
-    case 'medicos':
-      return { ...fila, detalle: v['especialidad'] };
     case 'bloqueos':
       return {
         ...fila,
@@ -106,7 +104,6 @@ export const simular: HttpInterceptorFn = (peticion, siguiente) => {
     ![
       'enlaces',
       'pacientes',
-      'medicos',
       'agenda',
       'horarios',
       'bloqueos',

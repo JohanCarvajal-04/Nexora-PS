@@ -86,14 +86,13 @@ concurrencia() {
 SET search_path TO nexora, public;
 INSERT INTO especialidad (nombre) VALUES ('Prueba');
 INSERT INTO medico (id_especialidad, nombres, apellidos) SELECT id_especialidad, 'A', 'A' FROM especialidad;
-INSERT INTO tipo_consulta (nombre) VALUES ('Prueba');
 INSERT INTO horario_atencion (id_medico, dia_semana, hora_inicio, hora_fin) SELECT id_medico, 1, '08:00', '12:00' FROM medico;
 INSERT INTO paciente (tipo_identificacion, numero_identificacion, nombres, apellidos, fecha_nacimiento, direccion, telefono)
 VALUES ('Cedula', '1', 'P', 'P', '1990-01-01', 'd', 't');
 SQL
     local cita="INSERT INTO nexora.cita (id_medico, id_paciente, id_tipo_consulta, fecha_hora_inicio, fecha_hora_fin, motivo_codigo)
         SELECT id_medico, id_paciente, id_tipo_consulta, '2030-01-07 09:00-05', '2030-01-07 09:30-05', 'M1'
-        FROM nexora.medico, nexora.paciente, nexora.tipo_consulta"
+        FROM nexora.medico, nexora.paciente, nexora.tipo_consulta t WHERE t.nombre = 'Seguimiento'"
     # Todas esperan la misma hora para insertar a la vez; pg_sleep mantiene abierta la transacción.
     local hora; hora=$(psql -XAt -d "$TEMPORAL" -c "SELECT clock_timestamp() + interval '3 s'")
     rm -f /tmp/sesion.*

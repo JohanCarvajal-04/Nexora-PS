@@ -1,5 +1,5 @@
 import { BASE } from '../../../entornos/base';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
@@ -17,6 +17,7 @@ import {
   LucideX,
 } from '@lucide/angular';
 import { finalize } from 'rxjs';
+import { mensaje } from '../../core/errores';
 import { Rol, Sesion } from '../../core/sesion';
 import { Avatar } from '../../shared/components/avatar';
 import { Aviso } from '../../shared/components/aviso';
@@ -191,10 +192,4 @@ export class Cuentas {
       error: (e) => this.fallo.set(mensaje(e)),
     });
   }
-}
-
-function mensaje(e: HttpErrorResponse): string {
-  return e.status === 0 || e.status >= 500
-    ? 'No se pudo conectar con el servidor. Intenta de nuevo.'
-    : (e.error?.detail ?? 'No se pudo completar la acción.');
 }

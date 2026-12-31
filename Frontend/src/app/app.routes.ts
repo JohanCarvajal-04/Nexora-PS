@@ -4,6 +4,7 @@ import { conRol, conSesion, sinSesion } from './core/sesion';
 import { Cuentas } from './features/cuentas/cuentas';
 import { Inicio } from './features/inicio/inicio';
 import { Login } from './features/login/login';
+import { Medicos } from './features/medicos/medicos';
 import { Marco } from './core/marco';
 import { hayCambios } from './core/cambios';
 
@@ -26,7 +27,14 @@ export const routes: Routes = [
         canActivate: [conRol],
         data: { roles: ['Administrador'] },
       },
-      ...MENU.filter((o) => o.ruta !== 'cuentas').map((o) => ({
+      {
+        path: 'medicos',
+        component: Medicos,
+        canDeactivate: [hayCambios],
+        canActivate: [conRol],
+        data: { roles: ['Administrador'] },
+      },
+      ...MENU.filter((o) => !['cuentas', 'medicos'].includes(o.ruta)).map((o) => ({
         path: o.ruta,
         loadComponent: () => import('./shared/components/panel/panel').then((m) => m.Panel),
         canDeactivate: [hayCambios],
