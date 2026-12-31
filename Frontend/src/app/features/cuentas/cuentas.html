@@ -1,0 +1,119 @@
+<h1 class="text-2xl font-bold text-texto">Médicos y cuentas</h1>
+<p class="mt-1 text-slate-600">Administra los accesos del personal.</p>
+<div role="status" class="mt-4">
+  @if (aviso()) {
+    <p class="mensaje-exito">{{ aviso() }}</p>
+  }
+</div>
+<div role="alert">
+  @if (fallo()) {
+    <p class="mensaje-error">{{ fallo() }}</p>
+  }
+</div>
+
+<section class="mt-4 rounded-2xl border border-slate-200">
+  <header class="flex items-center justify-between gap-4 border-b border-slate-200 p-4">
+    <h2 class="font-bold text-texto">Cuentas del personal</h2>
+    <button type="button" class="boton" (click)="abrir(null)">Nueva cuenta</button>
+  </header>
+  <ul class="divide-y divide-slate-200">
+    @for (c of cuentas(); track c.id) {
+      <li class="flex items-center gap-4 p-4 text-sm">
+        <div class="min-w-0 flex-1">
+          <p class="truncate font-semibold text-texto">{{ c.usuario }}</p>
+          <p class="text-slate-600">{{ c.rol }}</p>
+        </div>
+        @if (c.estado === 'ACTIVO') {
+          <span class="rounded-full bg-exito-suave px-3 py-1 text-exito">Activa</span>
+        } @else {
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-slate-700">Inactiva</span>
+        }
+        @if (c.usuario === miUsuario()) {
+          <span class="text-slate-600">Tu cuenta</span>
+        } @else {
+          <button
+            type="button"
+            class="boton-claro"
+            [attr.aria-label]="'Editar ' + c.usuario"
+            (click)="abrir(c)"
+          >
+            Editar
+          </button>
+        }
+      </li>
+    } @empty {
+      <li class="p-4 text-sm text-slate-600">
+        {{ cuentas() || fallo() ? 'No hay cuentas para mostrar.' : 'Cargando cuentas…' }}
+      </li>
+    }
+  </ul>
+</section>
+
+<dialog
+  #dialogo
+  aria-labelledby="titulo-cuenta"
+  class="m-auto w-full max-w-md rounded-3xl p-6 shadow-xl backdrop:bg-slate-900/50"
+>
+  <form class="flex flex-col gap-4" [formGroup]="formulario" (ngSubmit)="guardar()">
+    <h2 id="titulo-cuenta" class="text-lg font-bold text-texto">
+      {{ editando() ? 'Editar cuenta' : 'Nueva cuenta' }}
+    </h2>
+    <label class="text-sm font-semibold text-slate-800">
+      Usuario
+      <input
+        class="campo"
+        formControlName="usuario"
+        autocomplete="off"
+        maxlength="50"
+        aria-describedby="error-usuario"
+        [attr.aria-invalid]="invalido('usuario')"
+      />
+      <span id="error-usuario" class="error-campo">{{
+        invalido('usuario') ? 'Usa de 3 a 50 letras sin tilde, números, puntos o guiones.' : ''
+      }}</span>
+    </label>
+    @if (!editando()) {
+      <label class="text-sm font-semibold text-slate-800">
+        Contraseña
+        <input
+          class="campo"
+          type="password"
+          formControlName="clave"
+          autocomplete="new-password"
+          maxlength="72"
+          aria-describedby="error-clave"
+          [attr.aria-invalid]="invalido('clave')"
+        />
+        <span id="error-clave" class="error-campo">{{
+          invalido('clave') ? 'Usa entre 8 y 72 caracteres.' : ''
+        }}</span>
+      </label>
+    }
+    <label class="text-sm font-semibold text-slate-800">
+      Rol
+      <select class="campo" formControlName="rol" aria-describedby="permisos-rol">
+        @for (r of roles(); track r.nombre) {
+          <option [value]="r.nombre">{{ r.nombre }}</option>
+        }
+      </select>
+    </label>
+    <p id="permisos-rol" class="-mt-2 text-sm text-slate-600">{{ permisos() }}</p>
+    <label class="flex items-center gap-2 text-sm font-semibold text-slate-800">
+      <input type="checkbox" formControlName="activa" class="size-4" /> Cuenta activa
+    </label>
+    @if (editando()) {
+      <p class="text-sm text-slate-600">
+        Si cambias el rol o el estado, se cierran las sesiones abiertas de esta cuenta.
+      </p>
+    }
+    <div role="alert">
+      @if (error()) {
+        <p class="mensaje-error">{{ error() }}</p>
+      }
+    </div>
+    <div class="flex justify-end gap-2">
+      <button type="button" class="boton-claro" (click)="cerrar()">Cancelar</button>
+      <button class="boton" [disabled]="guardando()">Guardar</button>
+    </div>
+  </form>
+</dialog>

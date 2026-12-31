@@ -1,0 +1,66 @@
+<main class="flex min-h-screen items-center justify-center bg-fondo p-4">
+  <div
+    class="grid w-full max-w-4xl gap-2 rounded-2xl border border-acento bg-white p-2 shadow-sm md:grid-cols-2"
+  >
+    <section
+      class="flex flex-col justify-between gap-16 rounded-xl bg-linear-to-br from-principal to-sky-900 p-8 text-white"
+    >
+      <p class="text-xl font-bold">nexora<span class="text-sky-300">.</span></p>
+      <div>
+        <p class="text-4xl font-bold">Tu agenda,<br />en orden.</p>
+        <p class="mt-3 text-sky-100">
+          Gestiona las citas y la disponibilidad de atención en un solo espacio.
+        </p>
+      </div>
+      <p class="text-sm text-sky-100">NEXORA · Gestión de citas médicas</p>
+    </section>
+
+    <form
+      class="flex flex-col justify-center gap-4 p-6 md:p-10"
+      [formGroup]="formulario"
+      (ngSubmit)="ingresar()"
+    >
+      <div>
+        <h1 class="text-2xl font-bold text-texto">Iniciar sesión</h1>
+        <p class="mt-1 text-sm text-slate-600">Accede al espacio de trabajo de tu equipo.</p>
+      </div>
+      <label class="text-sm font-semibold text-slate-800">
+        Usuario
+        <input
+          class="campo"
+          formControlName="usuario"
+          autocomplete="username"
+          maxlength="50"
+          aria-describedby="error-usuario"
+          [attr.aria-invalid]="falta('usuario')"
+        />
+        <span id="error-usuario" class="error-campo">{{
+          falta('usuario') ? 'Escribe tu usuario.' : ''
+        }}</span>
+      </label>
+      <label class="text-sm font-semibold text-slate-800">
+        Contraseña
+        <input
+          class="campo"
+          type="password"
+          formControlName="clave"
+          autocomplete="current-password"
+          maxlength="72"
+          aria-describedby="error-clave"
+          [attr.aria-invalid]="falta('clave')"
+        />
+        <span id="error-clave" class="error-campo">{{
+          falta('clave') ? 'Escribe tu contraseña.' : ''
+        }}</span>
+      </label>
+      <div role="alert">
+        @if (error()) {
+          <p class="mensaje-error">{{ error() }}</p>
+        }
+      </div>
+      <button class="boton" [disabled]="enviando()">
+        {{ enviando() ? 'Ingresando…' : 'Ingresar' }}
+      </button>
+    </form>
+  </div>
+</main>

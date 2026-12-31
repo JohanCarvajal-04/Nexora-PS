@@ -1,0 +1,32 @@
+<div class="flex min-h-screen flex-col gap-4 bg-fondo p-3 md:flex-row">
+  <aside class="flex flex-col gap-4 md:w-60">
+    <a routerLink="/" class="px-3 pt-2 text-xl font-bold text-texto"
+      >nexora<span class="text-principal">.</span></a
+    >
+    <nav aria-label="Principal" class="flex flex-1 flex-wrap gap-1 md:flex-col">
+      @for (o of opciones(); track o.ruta) {
+        <a
+          [routerLink]="'/' + o.ruta"
+          routerLinkActive="bg-white font-semibold shadow-sm"
+          ariaCurrentWhenActive="page"
+          class="rounded-xl px-3 py-2 text-sm text-slate-800 hover:bg-white"
+          >{{ o.titulo }}</a
+        >
+      }
+    </nav>
+    <div class="flex items-center justify-between rounded-2xl bg-white p-3 text-sm shadow-sm">
+      <div class="min-w-0">
+        <p class="truncate font-semibold text-texto">{{ sesion.usuario() }}</p>
+        <p class="text-slate-600">{{ sesion.rol() }}</p>
+      </div>
+      <button
+        type="button"
+        class="rounded-xl px-2 py-1 font-semibold text-sky-800 hover:bg-fondo"
+        (click)="salir()"
+      >
+        Salir
+      </button>
+    </div>
+  </aside>
+  <main class="flex-1 rounded-2xl bg-white p-6 shadow-sm"><router-outlet /></main>
+</div>

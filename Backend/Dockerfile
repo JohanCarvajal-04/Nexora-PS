@@ -1,6 +1,6 @@
 FROM maven:3.9-eclipse-temurin-25 AS construir
 WORKDIR /api
-COPY pom.xml .
+COPY pom.xml checkstyle.xml ./
 RUN mvn -B -ntp -q dependency:go-offline
 COPY src src
 # Las pruebas necesitan PostgreSQL; se corren con docker-compose.pruebas.yml.

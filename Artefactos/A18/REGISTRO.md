@@ -45,3 +45,9 @@ Responsable: Alejandro Pallo. Plazo en el cronograma: 02 al 04/01/2027.
 - Unir la cuenta de un médico con su ficha, en el A20.
 - Que un médico no vea citas ajenas (RF-02 a), cuando exista la agenda.
 - Revisión técnica formal.
+
+**Ajuste a los Estándares de desarrollo v2.1 (31/12/2026)**
+- Colores, tipografía Inter y bordes comunes (ED-11, ED-12).
+- Error debajo de cada campo y mensajes de éxito y error con color y texto (ED-13).
+- Registro de cada cambio de cuenta (ED-20).
+- Mismas carpetas y rutas `/api/v1/` que el A17.
