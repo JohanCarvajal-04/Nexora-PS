@@ -1,0 +1,8 @@
+ Container nexora-pruebas-db-1 Running 
+[INFO] Running ec.edu.uteq.nexora.AccesoTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 78.39 s -- in ec.edu.uteq.nexora.AccesoTest
+[INFO] Running ec.edu.uteq.nexora.CuentasTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.519 s -- in ec.edu.uteq.nexora.CuentasTest
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-31T05:49:45Z

@@ -1,0 +1,51 @@
+# Pruebas de la API con una base temporal; no toca los datos de desarrollo.
+# docker compose -f docker-compose.pruebas.yml run --rm pruebas
+# docker compose -f docker-compose.pruebas.yml down
+name: nexora-pruebas
+
+services:
+  db:
+    image: postgres:18.7
+    environment:
+      POSTGRES_DB: nexora
+      POSTGRES_USER: nexora_app
+      POSTGRES_PASSWORD: solo-pruebas
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U nexora_app -d nexora"]
+      interval: 2s
+      retries: 30
+
+  flyway:
+    image: flyway/flyway:13.15.0-alpine
+    command: migrate
+    environment:
+      FLYWAY_URL: jdbc:postgresql://db:5432/nexora
+      FLYWAY_USER: nexora_app
+      FLYWAY_PASSWORD: solo-pruebas
+    volumes:
+      - ./Backend/src/main/resources/db/migration:/flyway/sql:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  pruebas:
+    image: maven:3.9-eclipse-temurin-25
+    working_dir: /api
+    command: mvn -B -ntp test
+    environment:
+      DB_HOST: db
+      DB_NAME: nexora
+      DB_USER: nexora_app
+      DB_PASSWORD: solo-pruebas
+      JWT_CLAVE: clave-solo-para-pruebas-0123456789-abcdef
+    volumes:
+      - ./Backend:/api
+      - maven:/root/.m2
+    depends_on:
+      flyway:
+        condition: service_completed_successfully
+
+volumes:
+  maven:
