@@ -70,6 +70,7 @@ describe('Sesion', () => {
       'Agenda',
       'Pacientes',
       'Alertas',
+      'Excepciones',
     ]);
   });
 

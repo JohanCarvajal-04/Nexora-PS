@@ -1,3 +1,4 @@
+import { BASE } from '../../entornos/base';
 import { HttpClient, HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
@@ -11,17 +12,13 @@ interface DatosSesion {
   token: string;
 }
 
-const CLAVE = 'nexora.sesion';
-const LOGIN = '/api/v1/auth/login';
+const LOGIN = BASE + 'auth/login';
 
 @Injectable({ providedIn: 'root' })
 export class Sesion {
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
-  // sessionStorage: sobrevive a recargar la página y se borra al cerrar la pestaña.
-  private readonly datos = signal<DatosSesion | null>(
-    JSON.parse(sessionStorage.getItem(CLAVE) ?? 'null'),
-  );
+  private readonly datos = signal<DatosSesion | null>(null);
 
   readonly usuario = computed(() => this.datos()?.usuario);
   readonly rol = computed(() => this.datos()?.rol);
@@ -35,24 +32,22 @@ export class Sesion {
 
   /** Pregunta a la API si la sesión sigue vigente y actualiza el rol. */
   comprobar() {
-    return this.http.get<{ usuario: string; rol: Rol }>('/api/v1/auth/sesion').pipe(
+    return this.http.get<{ usuario: string; rol: Rol }>(BASE + 'auth/sesion').pipe(
       tap(({ usuario, rol }) => this.guardar({ usuario, rol, token: this.token()! })),
       map(() => true),
     );
   }
 
   cerrar() {
-    return this.http.post<void>('/api/v1/auth/logout', null).pipe(finalize(() => this.olvidar()));
+    return this.http.post<void>(BASE + 'auth/logout', null).pipe(finalize(() => this.olvidar()));
   }
 
   olvidar() {
-    sessionStorage.removeItem(CLAVE);
     this.datos.set(null);
     this.router.navigateByUrl('/login');
   }
 
   private guardar(datos: DatosSesion) {
-    sessionStorage.setItem(CLAVE, JSON.stringify(datos));
     this.datos.set(datos);
   }
 }
@@ -61,7 +56,12 @@ export class Sesion {
 export const interceptorSesion: HttpInterceptorFn = (peticion, siguiente) => {
   const sesion = inject(Sesion);
   const token = sesion.token();
-  if (!token || !peticion.url.startsWith('/api/') || peticion.url === LOGIN) {
+  if (
+    !token ||
+    !peticion.url.startsWith(BASE) ||
+    peticion.url === LOGIN ||
+    peticion.url.startsWith(BASE + 'enlaces')
+  ) {
     return siguiente(peticion);
   }
   return siguiente(peticion.clone({ setHeaders: { Authorization: `Bearer ${token}` } })).pipe(
@@ -77,7 +77,14 @@ export const interceptorSesion: HttpInterceptorFn = (peticion, siguiente) => {
 export const conSesion: CanActivateFn = () => {
   const sesion = inject(Sesion);
   const aLogin = inject(Router).parseUrl('/login');
-  return sesion.token() ? sesion.comprobar().pipe(catchError(() => of(aLogin))) : aLogin;
+  return sesion.token()
+    ? sesion.comprobar().pipe(
+        catchError(() => {
+          sesion.olvidar();
+          return of(aLogin);
+        }),
+      )
+    : aLogin;
 };
 
 export const sinSesion: CanActivateFn = () =>

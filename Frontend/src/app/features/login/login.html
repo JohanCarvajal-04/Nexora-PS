@@ -3,13 +3,13 @@
     class="aparece grid w-full max-w-5xl gap-2 rounded-2xl border border-acento bg-white p-2 shadow-xl shadow-principal/10 md:grid-cols-[1.1fr_1fr]"
   >
     <section
-      class="relative hidden flex-col justify-between gap-12 overflow-hidden rounded-xl bg-linear-to-br from-principal to-sky-950 p-10 text-white md:flex"
+      class="relative hidden flex-col justify-between gap-12 overflow-hidden rounded-xl bg-principal p-10 text-white md:flex"
     >
       <div
         class="absolute -top-24 -right-24 size-80 rounded-full bg-white/10"
         aria-hidden="true"
       ></div>
-      <app-marca class="relative" />
+      <app-logo-nexora [animado]="true" class="relative" />
 
       <!-- Dibujo de una agenda; no son datos reales. -->
       <div class="relative flex flex-col gap-3" aria-hidden="true">
@@ -42,7 +42,7 @@
       [formGroup]="formulario"
       (ngSubmit)="ingresar()"
     >
-      <app-marca class="mb-2 text-texto md:hidden" />
+      <app-logo-nexora [animado]="true" class="mb-2 text-texto md:hidden" />
       <div>
         <h1 class="text-3xl font-bold tracking-tight text-texto">Iniciar sesión</h1>
         <p class="mt-2 text-sm text-slate-600">Accede al espacio de trabajo de tu equipo.</p>

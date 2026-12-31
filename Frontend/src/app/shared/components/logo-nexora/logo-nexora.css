@@ -1,0 +1,51 @@
+span {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .entrada circle:first-child,
+  .entrada path {
+    stroke-dasharray: 1;
+    animation: trazar 0.8s both;
+  }
+  .entrada path {
+    animation-delay: 0.7s;
+  }
+  .entrada circle:last-child {
+    transform-origin: 39px 9px;
+    animation: punto 0.5s 1.4s both;
+  }
+  .entrada b {
+    animation: aparecer 0.6s 1.7s both;
+  }
+}
+@keyframes trazar {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes punto {
+  from {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.2);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

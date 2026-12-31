@@ -3,6 +3,10 @@
 /* Tokens de los estándares ED-11 y ED-13. */
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-sky-700: #0369a1;
+  --color-sky-100: #e0f2fe;
+  --color-sky-50: #f0f9ff;
+  --color-slate-900: #0f172a;
   --color-principal: #0369a1;
   --color-acento: #e0f2fe;
   --color-fondo: #f0f9ff;
@@ -62,4 +66,49 @@
   .aparece {
     animation: none;
   }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-principal);
+  outline-offset: 3px;
+}
+.error {
+  display: block;
+  color: var(--color-error);
+  background: var(--color-error-suave);
+  padding: 8px;
+  border-radius: 12px;
+}
+.exito {
+  color: var(--color-exito);
+  background: var(--color-exito-suave);
+  padding: 12px;
+  border-radius: 12px;
+}
+.aviso {
+  color: var(--color-alerta);
+  background: #fffbeb;
+  padding: 12px;
+  border-radius: 12px;
+}
+[aria-pressed='true'] {
+  background: var(--color-acento);
+  border-color: var(--color-principal);
+}
+app-panel dialog {
+  margin: auto;
+  max-height: 90dvh;
+  width: min(94vw, 640px);
+  border-radius: 24px;
+  padding: 24px;
+}
+app-panel dialog::backdrop {
+  background: rgb(15 23 42/0.45);
+}
+app-panel .campo {
+  min-height: 44px;
+}
+.boton,
+.boton-claro {
+  min-height: 44px;
 }

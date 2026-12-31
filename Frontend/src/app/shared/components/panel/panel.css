@@ -1,0 +1,16 @@
+article {
+  overflow-wrap: anywhere;
+}
+label {
+  display: block;
+  font-weight: 600;
+  min-width: 0;
+}
+small {
+  font-weight: 400;
+}
+input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}

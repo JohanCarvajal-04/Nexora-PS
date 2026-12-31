@@ -1,0 +1,133 @@
+<header class="mb-6 flex flex-wrap items-center justify-between gap-4">
+  <h1 class="text-2xl font-bold">{{ titulo }}</h1>
+  @if (vista.alta && !soloLectura && !(recurso === 'excepciones' && rol === 'Administrador')) {
+    <button class="boton" (click)="abrir(vista.alta)">
+      <svg lucidePlus class="size-5" aria-hidden="true"></svg>{{ vista.alta }}
+    </button>
+  }
+</header>
+@if (simulado) {
+  <p class="aviso mb-4">Simulación local. Usa únicamente datos ficticios.</p>
+}
+<div class="mb-4 flex flex-wrap items-end gap-4">
+  <label class="flex-1"
+    >{{ recurso === 'pacientes' ? 'Apellido o identificación' : informes ? 'Médico' : 'Buscar' }}
+    <input class="campo" type="search" [formControl]="buscar"
+  /></label>
+  @if (agenda || informes) {
+    <label
+      >{{ agenda ? 'Fecha inicial' : 'Desde'
+      }}<input class="campo" type="date" [formControl]="fecha"
+    /></label>
+  }
+  @if (informes) {
+    <label>Hasta<input class="campo" type="date" [formControl]="hasta" /></label>
+  }
+  @if (agenda) {
+    <button class="boton-claro" [attr.aria-pressed]="!semana()" (click)="semana.set(false)">
+      Día
+    </button>
+    <button class="boton-claro" [attr.aria-pressed]="semana()" (click)="semana.set(true)">
+      7 días
+    </button>
+  }
+</div>
+@if (aviso()) {
+  <p role="status" class="exito">{{ aviso() }}</p>
+}
+@if (carga()) {
+  <div role="status" class="rounded-2xl bg-sky-100 p-6 motion-safe:animate-pulse">Cargando…</div>
+} @else if (fallo()) {
+  <p role="alert">{{ fallo() }}</p>
+  <button class="boton-claro" (click)="cargar()">Reintentar</button>
+} @else if ((agenda || informes) && (!fecha.value || (informes && hasta.value < fecha.value))) {
+  <p role="alert">Selecciona un período válido.</p>
+} @else {
+  @for (fila of resultados(); track fila.id) {
+    <article
+      class="my-3 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sky-100 p-4 shadow-sm"
+    >
+      <div>
+        <h2 class="font-bold">{{ fila.titulo }}</h2>
+        <p class="text-slate-700">{{ fila.detalle }}</p>
+      </div>
+      @if (fila.estado) {
+        <span class="rounded-full bg-sky-100 px-3 py-1 text-sm">{{
+          fila.estado === 'No asistio' ? 'No asistió' : fila.estado
+        }}</span>
+      }
+      @for (accion of acciones(fila); track accion) {
+        <button class="boton-claro" (click)="abrir(accion, fila)">{{ accion }}</button>
+      }
+    </article>
+  } @empty {
+    <p role="status" class="rounded-2xl bg-sky-50 p-6">No hay resultados para esta consulta.</p>
+  }
+}
+<dialog #modal aria-labelledby="titulo-modal" (cancel)="$event.preventDefault(); cerrar()">
+  <h2 class="text-xl font-bold" id="titulo-modal">{{ accion }}</h2>
+  @if (seleccion) {
+    <p>{{ seleccion.titulo }}</p>
+  }
+  <p class="my-4 text-sm">Los campos con * son obligatorios.</p>
+  <form [formGroup]="formulario" (ngSubmit)="guardar()">
+    <div class="grid gap-4 sm:grid-cols-2">
+      @for (campo of campos; track campo.clave) {
+        @if (campo.clave === 'alternativo') {
+          <h3 class="font-bold sm:col-span-2">Contacto alternativo opcional</h3>
+        }
+        @if (visible(campo)) {
+          <label [for]="'campo-' + campo.clave"
+            >{{ campo.nombre }} {{ campo.opcional ? '(opcional)' : '*' }}
+            @if (campo.opciones) {
+              <select
+                class="campo"
+                [id]="'campo-' + campo.clave"
+                [formControlName]="campo.clave"
+                [attr.aria-describedby]="campo.clave"
+              >
+                <option value="">Selecciona</option>
+                @for (opcion of campo.opciones; track opcion) {
+                  <option [value]="opcion">{{ opcion }}</option>
+                }
+              </select>
+            } @else if (campo.tipo === 'checkbox') {
+              <input
+                type="checkbox"
+                [id]="'campo-' + campo.clave"
+                [attr.aria-describedby]="campo.clave"
+                [checked]="formulario.get(campo.clave)?.value === 'si'"
+                (change)="
+                  formulario.get(campo.clave)?.setValue(casilla.checked ? 'si' : '');
+                  formulario.markAsDirty()
+                "
+                #casilla
+              />
+            } @else {
+              <input
+                class="campo"
+                [type]="campo.tipo || 'text'"
+                [id]="'campo-' + campo.clave"
+                [formControlName]="campo.clave"
+                [attr.maxlength]="campo.max ?? 80"
+                [attr.aria-describedby]="campo.clave"
+              />
+            }
+            <small [id]="campo.clave" aria-live="polite" [class.error]="mensaje(campo)">{{
+              mensaje(campo)
+            }}</small>
+          </label>
+        }
+      }
+    </div>
+    <p role="alert">{{ error() }}</p>
+    <div class="mt-6 flex flex-wrap justify-end gap-3">
+      <button type="button" class="boton-claro" (click)="cerrar()" [disabled]="guardando()">
+        Volver
+      </button>
+      <button class="boton" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando…' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+</dialog>

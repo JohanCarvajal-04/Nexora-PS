@@ -1,3 +1,4 @@
+import { Sesion } from '../../core/sesion';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -19,11 +20,12 @@ describe('Cuentas', () => {
     HTMLDialogElement.prototype.close = function () {
       this.open = false;
     };
-    sessionStorage.setItem('nexora.sesion', '{"usuario":"jefa","rol":"Administrador","token":"t"}');
     TestBed.configureTestingModule({
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     });
     api = TestBed.inject(HttpTestingController);
+    TestBed.inject(Sesion).iniciar('jefa', 'prueba').subscribe();
+    api.expectOne('/api/v1/auth/login').flush({ rol: 'Administrador', token: 't' });
     pagina = TestBed.createComponent(Cuentas);
     html = pagina.nativeElement;
     api.expectOne('/api/v1/usuarios/roles').flush([
@@ -36,7 +38,7 @@ describe('Cuentas', () => {
     await pagina.whenStable();
   });
 
-  afterEach(() => sessionStorage.clear());
+  afterEach(() => api.verify({ ignoreCancelled: true }));
 
   it('lista las cuentas y no deja editar la propia', () => {
     expect(html.querySelectorAll('li').length).toBe(2);

@@ -5,9 +5,13 @@ import { Cuentas } from './features/cuentas/cuentas';
 import { Inicio } from './features/inicio/inicio';
 import { Login } from './features/login/login';
 import { Marco } from './core/marco';
-import { Pendiente } from './features/pendiente/pendiente';
+import { hayCambios } from './core/cambios';
 
 export const routes: Routes = [
+  {
+    path: 'confirmar',
+    loadComponent: () => import('./features/confirmacion/confirmacion').then((m) => m.Confirmacion),
+  },
   { path: 'login', component: Login, canActivate: [sinSesion] },
   {
     path: '',
@@ -15,18 +19,19 @@ export const routes: Routes = [
     canActivate: [conSesion],
     children: [
       { path: '', component: Inicio, pathMatch: 'full' },
-      // Cada módulo pone aquí su ruta, igual que esta, antes de las opciones pendientes.
       {
         path: 'cuentas',
         component: Cuentas,
+        canDeactivate: [hayCambios],
         canActivate: [conRol],
         data: { roles: ['Administrador'] },
       },
-      ...MENU.map((o) => ({
+      ...MENU.filter((o) => o.ruta !== 'cuentas').map((o) => ({
         path: o.ruta,
-        component: Pendiente,
+        loadComponent: () => import('./shared/components/panel/panel').then((m) => m.Panel),
+        canDeactivate: [hayCambios],
         canActivate: [conRol],
-        data: { ...o },
+        data: { ...o, recurso: o.ruta },
       })),
     ],
   },

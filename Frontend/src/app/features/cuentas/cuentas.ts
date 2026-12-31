@@ -1,3 +1,4 @@
+import { BASE } from '../../../entornos/base';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -32,7 +33,7 @@ interface DatosRol {
   descripcion: string;
 }
 
-const API = '/api/v1/usuarios';
+const API = BASE + 'usuarios';
 
 /** Cuentas del personal (RF-03, pantallas 14 y 16 del A13). */
 @Component({
@@ -134,7 +135,18 @@ export class Cuentas {
     this.dialogo().nativeElement.showModal();
   }
 
+  puedeSalir() {
+    return (
+      !this.guardando() &&
+      (!this.formulario.dirty || confirm('¿Descartar los cambios de la cuenta?'))
+    );
+  }
+  descartar() {
+    if (this.puedeSalir()) this.cerrar();
+  }
   cerrar() {
+    this.formulario.markAsPristine();
+    this.formulario.controls.clave.reset();
     this.dialogo().nativeElement.close();
   }
 
