@@ -101,13 +101,6 @@ export class Panel {
     this.formulario = construir(this.campos, fila?.valores ?? { fecha: this.fecha.value });
     this.dialogo().nativeElement.showModal();
   }
-  visible(campo: Campo) {
-    return (
-      campo.clave !== 'medico' ||
-      this.recurso !== 'bloqueos' ||
-      this.formulario.get('tipo')?.value === 'Ausencia'
-    );
-  }
   mensaje(campo: Campo) {
     const control = this.formulario.get(campo.clave);
     if (!control?.touched || control.valid) return '';
@@ -138,11 +131,6 @@ export class Panel {
   guardar() {
     this.error.set('');
     if (this.guardando()) return;
-    for (const c of this.campos) {
-      const control = this.formulario.get(c.clave)!;
-      if (this.visible(c)) control.enable();
-      else control.disable();
-    }
     if (!validar(this.formulario)) return;
     if (this.seleccion && !confirm('¿Confirmar la operación «' + this.accion + '»?')) return;
     const valores: Record<string, string> = { accion: this.accion };

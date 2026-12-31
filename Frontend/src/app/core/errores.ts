@@ -23,3 +23,9 @@ export function explicar(error: HttpErrorResponse) {
       return 'No se pudo completar la operación. Inténtalo nuevamente.';
   }
 }
+/** Muestra el motivo que envía la API. */
+export function mensaje(e: HttpErrorResponse): string {
+  return e.status === 0 || e.status >= 500
+    ? 'No se pudo conectar con el servidor. Intenta de nuevo.'
+    : (e.error?.detail ?? 'No se pudo completar la acción.');
+}

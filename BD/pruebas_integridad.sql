@@ -36,7 +36,6 @@ $$ SELECT format('INSERT INTO cita(id_medico,id_paciente,id_tipo_consulta,id_sol
 INSERT INTO usuario(id_rol,nombre_usuario,credencial_derivada) VALUES (1,'admin','x'),(1,'medico1','x');
 INSERT INTO especialidad(nombre) VALUES ('General');
 INSERT INTO medico(id_usuario,id_especialidad,nombres,apellidos) VALUES (2,1,'A','A'),(NULL,1,'B','B'),(NULL,1,'C','C');
-INSERT INTO tipo_consulta(nombre) VALUES ('Primera consulta'),('Seguimiento');
 INSERT INTO horario_atencion(id_medico,dia_semana,hora_inicio,hora_fin) VALUES (1,1,'08:00','18:00'),(2,1,'08:00','12:00');
 INSERT INTO paciente(tipo_identificacion,numero_identificacion,nombres,apellidos,fecha_nacimiento,direccion,telefono)
   VALUES ('Cedula','1','P','P','1990-01-01','d','t'),('Cedula','2','Q','Q','1990-01-01','d','t');

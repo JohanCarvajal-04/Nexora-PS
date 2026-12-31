@@ -109,7 +109,15 @@ for (const [texto, fondo] of [
   );
 }
 
-for (const ruta of ['auth/login', 'auth/sesion', 'usuarios', 'usuarios/roles']) {
+for (const ruta of [
+  'auth/login',
+  'auth/sesion',
+  'usuarios',
+  'usuarios/roles',
+  'medicos',
+  'especialidades',
+  'bloqueos',
+]) {
   test('No intercepta solicitudes reales a ' + ruta, () => {
     const respuesta = simular(new HttpRequest('GET', '/api/v1/' + ruta), () => 'real');
     assert.equal(respuesta, 'real');

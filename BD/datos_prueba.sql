@@ -29,8 +29,8 @@ FROM (VALUES
 JOIN rol r ON r.nombre = d.rol;
 
 -- 2. Catálogos y médicos
-INSERT INTO especialidad (nombre) VALUES ('Medicina general'), ('Pediatría'), ('Cardiología');
-INSERT INTO tipo_consulta (nombre) VALUES ('Primera consulta'), ('Seguimiento');
+INSERT INTO especialidad (nombre) VALUES ('Medicina general'), ('Pediatría'), ('Cardiología')
+ON CONFLICT (nombre) DO NOTHING;
 
 INSERT INTO medico (id_usuario, id_especialidad, nombres, apellidos, estado)
 SELECT u.id_usuario, e.id_especialidad, d.nombres, d.apellidos, d.estado

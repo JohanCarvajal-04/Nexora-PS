@@ -53,4 +53,4 @@ Los respaldos contienen datos personales. No se suben al Git y deben copiarse a 
 
 ## Cambiar el esquema
 
-Crear la siguiente migración (`V4__...sql`); no editar una que ya se ejecutó. Las tablas nuevas reciben solas los permisos de la API. Después, ejecutar `probar`.
+Crear la siguiente migración (`V5__...sql`); no editar una que ya se ejecutó. Las tablas nuevas reciben solas los permisos de la API. Después, ejecutar `probar`.

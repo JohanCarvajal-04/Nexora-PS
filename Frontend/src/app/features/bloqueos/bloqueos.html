@@ -1,0 +1,174 @@
+<div class="flex flex-wrap items-center gap-3">
+  <div class="mr-auto">
+    <h1 class="text-3xl font-bold tracking-tight text-texto">Bloqueos</h1>
+    <p class="mt-1.5 text-slate-600">Registra ausencias, feriados y cierres.</p>
+  </div>
+  <button type="button" class="boton-claro" (click)="alternar()">
+    {{ pasados() ? 'Ver vigentes' : 'Ver pasados' }}
+  </button>
+  <button type="button" class="boton" (click)="abrir()">
+    <svg lucidePlus class="size-4"></svg>
+    Nuevo bloqueo
+  </button>
+</div>
+
+<app-aviso tipo="exito" class="mt-5 empty:hidden" [texto]="aviso()" />
+<app-aviso tipo="error" class="mt-2 empty:hidden" [texto]="fallo()" />
+
+@if (bloqueos(); as lista) {
+  <ul class="mt-5 divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200">
+    @for (b of lista; track b.id) {
+      <li class="flex items-start gap-3 p-4 text-sm">
+        <div class="min-w-0 flex-1">
+          <h2 class="font-semibold text-texto">
+            {{ tipos[b.tipo] }} · {{ b.medico?.nombre ?? 'Todo el establecimiento' }}
+          </h2>
+          <p class="mt-1 text-slate-600 tabular-nums">
+            {{ b.inicio | date: formato }} – {{ b.fin | date: formato }}
+          </p>
+          <p class="mt-1 break-words text-slate-600">{{ b.motivo }}</p>
+          @if (b.citasAfectadas.length) {
+            <details class="mt-2 rounded-xl bg-amber-50 p-3 text-alerta">
+              <summary class="cursor-pointer font-semibold">{{ resumen(b) }}</summary>
+              <ul class="mt-2 flex flex-col gap-1 tabular-nums">
+                @for (c of b.citasAfectadas; track c.id) {
+                  <li>
+                    {{ c.inicio | date: formato }} – {{ c.fin | date: 'HH:mm' }} · {{ c.medico }}
+                  </li>
+                }
+              </ul>
+            </details>
+          }
+        </div>
+        <button
+          type="button"
+          class="boton-icono"
+          [attr.aria-label]="'Corregir ' + tipos[b.tipo] + ' del ' + (b.inicio | date: formato)"
+          (click)="abrir(b)"
+        >
+          <svg lucidePencil class="size-5"></svg>
+        </button>
+      </li>
+    } @empty {
+      <li class="p-4 text-sm text-slate-600">
+        {{ pasados() ? 'No hay bloqueos pasados.' : 'No hay bloqueos vigentes ni futuros.' }}
+      </li>
+    }
+  </ul>
+} @else if (!fallo()) {
+  <p class="mt-5 text-sm text-slate-600">Cargando bloqueos…</p>
+}
+
+<dialog
+  #dialogo
+  (cancel)="$event.preventDefault(); descartar()"
+  aria-labelledby="titulo-bloqueo"
+  class="m-auto w-[calc(100%-2rem)] max-w-lg rounded-3xl p-0 shadow-2xl backdrop:bg-texto/50 backdrop:backdrop-blur-sm"
+>
+  <form [formGroup]="formulario" (ngSubmit)="guardar()">
+    <header class="flex items-start justify-between gap-4 border-b border-slate-100 p-6">
+      <h2 id="titulo-bloqueo" class="text-xl font-bold tracking-tight text-texto">
+        {{ editando() ? 'Corregir bloqueo' : 'Nuevo bloqueo' }}
+      </h2>
+      <button type="button" class="boton-icono" aria-label="Cerrar" (click)="descartar()">
+        <svg lucideX class="size-5"></svg>
+      </button>
+    </header>
+
+    <div class="flex flex-col gap-5 p-6">
+      @if (editando(); as b) {
+        <p class="text-sm font-semibold text-slate-800">
+          {{ tipos[b.tipo] }} · {{ b.medico?.nombre ?? 'Todo el establecimiento' }}
+        </p>
+      } @else {
+        <div class="text-sm font-semibold text-slate-800">
+          <label for="bloqueo-tipo">Tipo</label>
+          <select id="bloqueo-tipo" class="campo" formControlName="tipo">
+            @for (t of opciones; track t) {
+              <option [ngValue]="t">{{ tipos[t] }}</option>
+            }
+          </select>
+        </div>
+        @if (formulario.controls.tipo.value === 'AUSENCIA') {
+          <div class="text-sm font-semibold text-slate-800">
+            <label for="bloqueo-medico">Médico</label>
+            <select
+              id="bloqueo-medico"
+              class="campo"
+              formControlName="medico"
+              aria-describedby="error-medico"
+              [attr.aria-invalid]="!!errorMedico() || null"
+            >
+              <option [ngValue]="null" disabled>Elige un médico</option>
+              @for (m of medicos(); track m.id) {
+                <option [ngValue]="m.id">{{ m.apellidos }}, {{ m.nombres }}</option>
+              }
+            </select>
+            <span id="error-medico" class="error-campo">{{ errorMedico() }}</span>
+          </div>
+        }
+      }
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="text-sm font-semibold text-slate-800">
+          <label for="bloqueo-inicio">Desde</label>
+          <input
+            id="bloqueo-inicio"
+            class="campo"
+            type="datetime-local"
+            max="9999-12-31T23:59"
+            formControlName="inicio"
+            aria-describedby="error-inicio"
+            [attr.aria-invalid]="(revisado() && formulario.controls.inicio.invalid) || null"
+          />
+          <span id="error-inicio" class="error-campo">{{
+            revisado() && formulario.controls.inicio.invalid
+              ? 'Indica la fecha y hora iniciales.'
+              : ''
+          }}</span>
+        </div>
+        <div class="text-sm font-semibold text-slate-800">
+          <label for="bloqueo-fin">Hasta</label>
+          <input
+            id="bloqueo-fin"
+            class="campo"
+            type="datetime-local"
+            max="9999-12-31T23:59"
+            formControlName="fin"
+            aria-describedby="ayuda-fin error-fin"
+            [attr.aria-invalid]="!!errorFin() || null"
+          />
+          <span id="error-fin" class="error-campo">{{ errorFin() }}</span>
+        </div>
+      </div>
+      <p id="ayuda-fin" class="text-sm text-slate-600">
+        Para un día completo, usa 00:00 de ese día hasta 00:00 del siguiente.
+      </p>
+      <div class="text-sm font-semibold text-slate-800">
+        <label for="bloqueo-motivo">Motivo administrativo</label>
+        <input
+          id="bloqueo-motivo"
+          class="campo"
+          maxlength="200"
+          formControlName="motivo"
+          aria-describedby="error-motivo"
+          [attr.aria-invalid]="(revisado() && formulario.controls.motivo.invalid) || null"
+        />
+        <span id="error-motivo" class="error-campo">{{
+          revisado() && formulario.controls.motivo.invalid ? 'Escribe el motivo.' : ''
+        }}</span>
+      </div>
+      <p class="flex gap-2 rounded-xl bg-amber-50 p-3 text-sm text-alerta">
+        <svg lucideInfo class="mt-0.5 size-4 shrink-0"></svg>
+        Las citas afectadas se marcan con una alerta, pero no se cancelan ni se mueven.
+      </p>
+      <app-aviso tipo="error" class="empty:hidden" [texto]="error()" />
+    </div>
+
+    <footer class="flex justify-end gap-2 border-t border-slate-100 bg-slate-50 px-6 py-4">
+      <button type="button" class="boton-claro" (click)="descartar()">Cancelar</button>
+      <button class="boton" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando…' : 'Guardar' }}
+      </button>
+    </footer>
+  </form>
+</dialog>
