@@ -66,6 +66,7 @@ describe('Sesion', () => {
     entrar('Recepcionista');
     const menu = (await abrir('/', 'Recepcionista')).querySelector('nav')!;
     expect([...menu.querySelectorAll('a')].map((a) => a.textContent!.trim())).toEqual([
+      'Inicio',
       'Agenda',
       'Pacientes',
       'Alertas',

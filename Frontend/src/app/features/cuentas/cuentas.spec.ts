@@ -42,6 +42,21 @@ describe('Cuentas', () => {
     expect(html.querySelectorAll('li').length).toBe(2);
     expect(html.querySelectorAll('[aria-label^="Editar"]').length).toBe(1);
     expect(html.textContent).toContain('Tu cuenta');
+    expect([...html.querySelectorAll('dd')].map((d) => d.textContent)).toEqual([
+      '2',
+      '2',
+      '0',
+      '0',
+    ]);
+  });
+
+  it('busca por usuario y filtra por rol', async () => {
+    const c = pagina.componentInstance;
+    c.busqueda.set(' AN ');
+    expect(c.visibles().map((x) => x.usuario)).toEqual(['ana']);
+    c.filtroRol.set('Médico');
+    await pagina.whenStable();
+    expect(html.textContent).toContain('No hay cuentas para mostrar.');
   });
 
   it('crea una cuenta y muestra el error si el usuario ya existe', async () => {
@@ -67,7 +82,7 @@ describe('Cuentas', () => {
       'El nombre de usuario ya existe.',
     );
     expect(html.querySelector('dialog')!.open).toBe(true);
-    expect(html.querySelector('#permisos-rol')!.textContent).toBe('Su agenda.');
+    expect(html.querySelector('dialog label:has(:checked)')!.textContent).toContain('Su agenda.');
   });
 
   it('al editar manda solo rol y estado, y vuelve a cargar', async () => {

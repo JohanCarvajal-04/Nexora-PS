@@ -51,3 +51,10 @@ Responsable: Alejandro Pallo. Plazo en el cronograma: 02 al 04/01/2027.
 - Error debajo de cada campo y mensajes de éxito y error con color y texto (ED-13).
 - Registro de cada cambio de cuenta (ED-20).
 - Mismas carpetas y rutas `/api/v1/` que el A17.
+
+**Mejora de las pantallas (31/12/2026)**
+- Menú con íconos, inicio con los módulos de cada rol y diseño para celular, siguiendo el prototipo del A13.
+- Cuentas: resumen, buscador y filtro por rol.
+- Inicio de sesión: botón para ver la contraseña.
+- Accesibilidad: 0 fallos con axe-core (WCAG 2.2 A y AA) en computadora y celular. La revisión automática no cubre todos los criterios.
+- La web tiene ahora 14 pruebas.

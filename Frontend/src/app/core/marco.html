@@ -1,32 +1,66 @@
-<div class="flex min-h-screen flex-col gap-4 bg-fondo p-3 md:flex-row">
-  <aside class="flex flex-col gap-4 md:w-60">
-    <a routerLink="/" class="px-3 pt-2 text-xl font-bold text-texto"
-      >nexora<span class="text-principal">.</span></a
+<a
+  href="#contenido"
+  class="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:m-3 focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:text-principal"
+  (click)="$event.preventDefault(); contenido.focus()"
+  >Ir al contenido</a
+>
+<div class="flex min-h-screen flex-col gap-3 bg-fondo p-3 md:flex-row">
+  <aside class="flex flex-col gap-4 md:sticky md:top-3 md:h-[calc(100vh-1.5rem)] md:w-60">
+    <div class="flex items-center justify-between px-2 pt-2">
+      <a routerLink="/" aria-label="NEXORA, ir al inicio" class="rounded-xl text-texto">
+        <app-marca />
+      </a>
+      <button type="button" class="boton-icono md:hidden" aria-label="Salir" (click)="salir()">
+        <svg lucideLogOut class="size-5"></svg>
+      </button>
+    </div>
+
+    <nav
+      aria-label="Principal"
+      class="flex gap-1 overflow-x-auto pb-1 md:flex-1 md:flex-col md:overflow-visible"
     >
-    <nav aria-label="Principal" class="flex flex-1 flex-wrap gap-1 md:flex-col">
+      <a
+        routerLink="/"
+        routerLinkActive="activa"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        class="opcion"
+      >
+        <svg lucideHouse class="size-4.5 shrink-0"></svg>Inicio
+      </a>
       @for (o of opciones(); track o.ruta) {
         <a
           [routerLink]="'/' + o.ruta"
-          routerLinkActive="bg-white font-semibold shadow-sm"
+          routerLinkActive="activa"
           ariaCurrentWhenActive="page"
-          class="rounded-xl px-3 py-2 text-sm text-slate-800 hover:bg-white"
-          >{{ o.titulo }}</a
+          class="opcion"
         >
+          <svg [lucideIcon]="o.icono" class="size-4.5 shrink-0"></svg>{{ o.titulo }}
+        </a>
       }
     </nav>
-    <div class="flex items-center justify-between rounded-2xl bg-white p-3 text-sm shadow-sm">
-      <div class="min-w-0">
+
+    <div class="hidden items-center gap-3 rounded-2xl bg-white p-3 text-sm shadow-sm md:flex">
+      <app-avatar [nombre]="sesion.usuario() ?? ''" />
+      <div class="min-w-0 flex-1">
         <p class="truncate font-semibold text-texto">{{ sesion.usuario() }}</p>
-        <p class="text-slate-600">{{ sesion.rol() }}</p>
+        <p class="text-xs text-slate-600">{{ sesion.rol() }}</p>
       </div>
-      <button
-        type="button"
-        class="rounded-xl px-2 py-1 font-semibold text-sky-800 hover:bg-fondo"
-        (click)="salir()"
-      >
-        Salir
+      <button type="button" class="boton-icono" aria-label="Salir" title="Salir" (click)="salir()">
+        <svg lucideLogOut class="size-4.5"></svg>
       </button>
     </div>
   </aside>
-  <main class="flex-1 rounded-2xl bg-white p-6 shadow-sm"><router-outlet /></main>
+
+  <div class="flex min-w-0 flex-1 flex-col rounded-2xl border border-acento bg-white shadow-sm">
+    <header
+      class="flex items-center justify-between border-b border-slate-100 px-5 py-3.5 text-sm text-slate-600 md:px-8"
+    >
+      <span class="hidden sm:inline">Espacio de {{ sesion.rol() }}</span>
+      <span class="first-letter:uppercase">{{ hoy }}</span>
+    </header>
+    <main #contenido id="contenido" tabindex="-1" class="flex-1 p-5 outline-none md:p-8">
+      <router-outlet />
+    </main>
+  </div>
 </div>

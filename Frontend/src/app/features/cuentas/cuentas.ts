@@ -1,8 +1,24 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  LucideCircleCheck,
+  LucideDynamicIcon,
+  LucideHeadset,
+  LucideIcon,
+  LucideInfo,
+  LucidePencil,
+  LucidePlus,
+  LucideSearch,
+  LucideShieldCheck,
+  LucideStethoscope,
+  LucideUsers,
+  LucideX,
+} from '@lucide/angular';
 import { finalize } from 'rxjs';
 import { Rol, Sesion } from '../../core/sesion';
+import { Avatar } from '../../shared/components/avatar';
+import { Aviso } from '../../shared/components/aviso';
 
 interface Cuenta {
   id: number;
@@ -21,7 +37,19 @@ const API = '/api/v1/usuarios';
 /** Cuentas del personal (RF-03, pantallas 14 y 16 del A13). */
 @Component({
   selector: 'app-cuentas',
-  imports: [ReactiveFormsModule],
+  imports: [
+    Avatar,
+    Aviso,
+    LucideCircleCheck,
+    LucideDynamicIcon,
+    LucideInfo,
+    LucidePencil,
+    LucidePlus,
+    LucideSearch,
+    LucideUsers,
+    LucideX,
+    ReactiveFormsModule,
+  ],
   templateUrl: './cuentas.html',
 })
 export class Cuentas {
@@ -31,6 +59,8 @@ export class Cuentas {
   readonly miUsuario = inject(Sesion).usuario;
   readonly cuentas = signal<Cuenta[] | null>(null);
   readonly roles = signal<DatosRol[]>([]);
+  readonly busqueda = signal('');
+  readonly filtroRol = signal('');
   readonly editando = signal<Cuenta | null>(null);
   readonly aviso = signal('');
   readonly fallo = signal('');
@@ -50,13 +80,31 @@ export class Cuentas {
     rol: new FormControl<Rol>('Recepcionista', { nonNullable: true }),
     activa: new FormControl(true, { nonNullable: true }),
   });
-  private readonly rolElegido = signal<Rol>('Recepcionista');
-  readonly permisos = computed(
-    () => this.roles().find((r) => r.nombre === this.rolElegido())?.descripcion,
-  );
+  readonly iconos: Record<Rol, LucideIcon> = {
+    Administrador: LucideShieldCheck,
+    Recepcionista: LucideHeadset,
+    Médico: LucideStethoscope,
+  };
+  readonly visibles = computed(() => {
+    const texto = this.busqueda().trim().toLowerCase();
+    const rol = this.filtroRol();
+    return (this.cuentas() ?? []).filter(
+      (c) => c.usuario.toLowerCase().includes(texto) && (!rol || c.rol === rol),
+    );
+  });
+  readonly resumen = computed(() => {
+    const cuentas = this.cuentas() ?? [];
+    const activas = cuentas.filter((c) => c.estado === 'ACTIVO');
+    const medicos = activas.filter((c) => c.rol === 'Médico');
+    return [
+      { nombre: 'Cuentas', total: cuentas.length, color: 'bg-principal' },
+      { nombre: 'Activas', total: activas.length, color: 'bg-emerald-600' },
+      { nombre: 'Inactivas', total: cuentas.length - activas.length, color: 'bg-slate-400' },
+      { nombre: 'Médicos activos', total: medicos.length, color: 'bg-sky-400' },
+    ];
+  });
 
   constructor() {
-    this.formulario.controls.rol.valueChanges.subscribe((r) => this.rolElegido.set(r));
     this.http.get<DatosRol[]>(`${API}/roles`).subscribe({
       next: (r) => this.roles.set(r),
       error: (e) => this.fallo.set(mensaje(e)),

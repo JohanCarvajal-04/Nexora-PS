@@ -1,66 +1,103 @@
 <main class="flex min-h-screen items-center justify-center bg-fondo p-4">
   <div
-    class="grid w-full max-w-4xl gap-2 rounded-2xl border border-acento bg-white p-2 shadow-sm md:grid-cols-2"
+    class="aparece grid w-full max-w-5xl gap-2 rounded-2xl border border-acento bg-white p-2 shadow-xl shadow-principal/10 md:grid-cols-[1.1fr_1fr]"
   >
     <section
-      class="flex flex-col justify-between gap-16 rounded-xl bg-linear-to-br from-principal to-sky-900 p-8 text-white"
+      class="relative hidden flex-col justify-between gap-12 overflow-hidden rounded-xl bg-linear-to-br from-principal to-sky-950 p-10 text-white md:flex"
     >
-      <p class="text-xl font-bold">nexora<span class="text-sky-300">.</span></p>
-      <div>
-        <p class="text-4xl font-bold">Tu agenda,<br />en orden.</p>
-        <p class="mt-3 text-sky-100">
+      <div
+        class="absolute -top-24 -right-24 size-80 rounded-full bg-white/10"
+        aria-hidden="true"
+      ></div>
+      <app-marca class="relative" />
+
+      <!-- Dibujo de una agenda; no son datos reales. -->
+      <div class="relative flex flex-col gap-3" aria-hidden="true">
+        @for (c of dibujo; track c.hora) {
+          <div
+            class="aparece flex items-center gap-4 rounded-2xl bg-white/95 p-4 text-texto shadow-lg"
+            [class]="c.lugar"
+            [style.animation-delay.ms]="150 + $index * 120"
+          >
+            <span class="text-sm font-bold text-principal">{{ c.hora }}</span>
+            <span class="flex flex-1 flex-col gap-1.5">
+              <span class="h-2.5 w-24 rounded-full bg-slate-300"></span>
+              <span class="h-2 w-32 rounded-full bg-slate-200"></span>
+            </span>
+            <span class="size-2.5 rounded-full" [class]="c.color"></span>
+          </div>
+        }
+      </div>
+
+      <div class="relative">
+        <p class="text-4xl font-bold tracking-tight">Tu agenda,<br />en orden.</p>
+        <p class="mt-3 max-w-xs text-sky-100">
           Gestiona las citas y la disponibilidad de atención en un solo espacio.
         </p>
       </div>
-      <p class="text-sm text-sky-100">NEXORA · Gestión de citas médicas</p>
     </section>
 
     <form
-      class="flex flex-col justify-center gap-4 p-6 md:p-10"
+      class="flex flex-col justify-center gap-5 p-6 md:p-12"
       [formGroup]="formulario"
       (ngSubmit)="ingresar()"
     >
+      <app-marca class="mb-2 text-texto md:hidden" />
       <div>
-        <h1 class="text-2xl font-bold text-texto">Iniciar sesión</h1>
-        <p class="mt-1 text-sm text-slate-600">Accede al espacio de trabajo de tu equipo.</p>
+        <h1 class="text-3xl font-bold tracking-tight text-texto">Iniciar sesión</h1>
+        <p class="mt-2 text-sm text-slate-600">Accede al espacio de trabajo de tu equipo.</p>
       </div>
-      <label class="text-sm font-semibold text-slate-800">
-        Usuario
+      <div class="text-sm font-semibold text-slate-800">
+        <label for="usuario">Usuario</label>
         <input
+          id="usuario"
           class="campo"
           formControlName="usuario"
           autocomplete="username"
           maxlength="50"
           aria-describedby="error-usuario"
-          [attr.aria-invalid]="falta('usuario')"
+          [attr.aria-invalid]="falta('usuario') || null"
         />
         <span id="error-usuario" class="error-campo">{{
           falta('usuario') ? 'Escribe tu usuario.' : ''
         }}</span>
-      </label>
-      <label class="text-sm font-semibold text-slate-800">
-        Contraseña
-        <input
-          class="campo"
-          type="password"
-          formControlName="clave"
-          autocomplete="current-password"
-          maxlength="72"
-          aria-describedby="error-clave"
-          [attr.aria-invalid]="falta('clave')"
-        />
+      </div>
+      <div class="text-sm font-semibold text-slate-800">
+        <label for="clave">Contraseña</label>
+        <div class="relative">
+          <input
+            id="clave"
+            class="campo pr-12"
+            [type]="visible() ? 'text' : 'password'"
+            formControlName="clave"
+            autocomplete="current-password"
+            maxlength="72"
+            aria-describedby="error-clave"
+            [attr.aria-invalid]="falta('clave') || null"
+          />
+          <button
+            type="button"
+            class="boton-icono absolute top-1/2 right-1.5 -translate-y-1/2"
+            [attr.aria-label]="visible() ? 'Ocultar lo escrito' : 'Mostrar lo escrito'"
+            (click)="visible.set(!visible())"
+          >
+            @if (visible()) {
+              <svg lucideEyeOff class="size-4.5"></svg>
+            } @else {
+              <svg lucideEye class="size-4.5"></svg>
+            }
+          </button>
+        </div>
         <span id="error-clave" class="error-campo">{{
           falta('clave') ? 'Escribe tu contraseña.' : ''
         }}</span>
-      </label>
-      <div role="alert">
-        @if (error()) {
-          <p class="mensaje-error">{{ error() }}</p>
-        }
       </div>
-      <button class="boton" [disabled]="enviando()">
+      <app-aviso tipo="error" [texto]="error()" />
+      <button class="boton py-3" [disabled]="enviando()">
         {{ enviando() ? 'Ingresando…' : 'Ingresar' }}
+        <svg lucideArrowRight class="size-4"></svg>
       </button>
+      <p class="text-xs text-slate-600">¿No puedes entrar? Pide ayuda a administración.</p>
     </form>
   </div>
 </main>

@@ -60,7 +60,7 @@ Quien ya tenía un `.env` del A16 debe agregarle `JWT_CLAVE` y `ADMIN_CLAVE`.
 - `UsuarioController` y la pantalla `cuentas` (A18) sirven de ejemplo completo.
 - Las enumeraciones se escriben como en `EstadoSesion`: nombre en mayúsculas (A10) y `@EnumeratedValue` con el texto que acepta la base (A9).
 
-**Web (`Frontend`, Angular 22 y Tailwind).** Crear el componente en `src/app/features/<módulo>` y ponerlo en `app.routes.ts` en lugar de `Pendiente`. El token se agrega solo. Lo global va en `core` y los componentes que se repiten en `shared/components`. Los colores son los tokens de `styles.css` (`bg-principal`, `text-error`…).
+**Web (`Frontend`, Angular 22 y Tailwind).** Crear el componente en `src/app/features/<módulo>` y ponerlo en `app.routes.ts` en lugar de `Pendiente`. En `core/menu.ts` se marca `lista: true` para que aparezca disponible en el inicio. El token se agrega solo. Lo global va en `core` y los componentes que se repiten en `shared/components` (`app-aviso`, `app-avatar`). Los íconos son de Lucide. Los colores son los tokens de `styles.css` (`bg-principal`, `text-error`…).
 
 Para programar la web viendo los cambios al momento: `npm install` y `npm start` en `Frontend`, con el puerto cambiado si el 4200 está ocupado (`npm start -- --port 4300`).
 

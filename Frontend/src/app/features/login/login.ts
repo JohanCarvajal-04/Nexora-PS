@@ -2,10 +2,17 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { LucideArrowRight, LucideEye, LucideEyeOff } from '@lucide/angular';
 import { finalize } from 'rxjs';
 import { Sesion } from '../../core/sesion';
+import { Aviso } from '../../shared/components/aviso';
+import { Marca } from '../../shared/components/marca';
 
-@Component({ selector: 'app-login', imports: [ReactiveFormsModule], templateUrl: './login.html' })
+@Component({
+  selector: 'app-login',
+  imports: [Aviso, LucideArrowRight, LucideEye, LucideEyeOff, Marca, ReactiveFormsModule],
+  templateUrl: './login.html',
+})
 export class Login {
   private readonly sesion = inject(Sesion);
   private readonly router = inject(Router);
@@ -16,6 +23,12 @@ export class Login {
   });
   readonly error = signal('');
   readonly revisado = signal(false);
+  readonly visible = signal(false);
+  readonly dibujo = [
+    { hora: '08:00', color: 'bg-emerald-500', lugar: 'mr-10' },
+    { hora: '09:30', color: 'bg-sky-500', lugar: 'ml-10' },
+    { hora: '11:00', color: 'bg-amber-500', lugar: 'mr-10' },
+  ];
   readonly enviando = signal(false);
 
   falta(campo: 'usuario' | 'clave') {

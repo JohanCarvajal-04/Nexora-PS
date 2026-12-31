@@ -26,7 +26,7 @@ export const routes: Routes = [
         path: o.ruta,
         component: Pendiente,
         canActivate: [conRol],
-        data: { roles: o.roles, titulo: o.titulo },
+        data: { ...o },
       })),
     ],
   },
