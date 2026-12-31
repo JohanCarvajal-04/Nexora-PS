@@ -39,5 +39,30 @@ services:
       - "127.0.0.1:${SMTP_PORT:-1025}:1025"
       - "127.0.0.1:${MAIL_WEB_PORT:-8025}:8025"
 
+  api:
+    build: ./Backend
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_CLAVE: ${JWT_CLAVE:?Agrega JWT_CLAVE a tu .env, mira .env.example}
+      ADMIN_USUARIO: ${ADMIN_USUARIO:-admin}
+      ADMIN_CLAVE: ${ADMIN_CLAVE:?Agrega ADMIN_CLAVE a tu .env, mira .env.example}
+      SESION_DURACION: ${SESION_DURACION:-8h}
+      SESION_INACTIVIDAD: ${SESION_INACTIVIDAD:-30m}
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8080"
+    depends_on:
+      flyway:
+        condition: service_completed_successfully
+
+  web:
+    build: ./Frontend
+    ports:
+      - "127.0.0.1:${WEB_PORT:-4200}:80"
+    depends_on:
+      - api
+
 volumes:
   db_data:

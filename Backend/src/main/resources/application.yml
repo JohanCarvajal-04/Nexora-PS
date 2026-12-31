@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: nexora-api
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Las tablas las crea Flyway; aquí solo se comprueba que coincidan.
+      ddl-auto: validate
+    properties:
+      hibernate.default_schema: nexora
+
+server:
+  # Toma la IP real que envía Nginx (sesion.ip_origen).
+  forward-headers-strategy: native
+
+nexora:
+  jwt:
+    clave: ${JWT_CLAVE}
+  sesion:
+    # Valores provisionales: el SRS deja los plazos por aprobar (RNF-12, AO-08).
+    duracion: ${SESION_DURACION:8h}
+    inactividad: ${SESION_INACTIVIDAD:30m}
+  admin:
+    usuario: ${ADMIN_USUARIO:admin}
+    clave: ${ADMIN_CLAVE:}
