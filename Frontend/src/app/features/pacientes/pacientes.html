@@ -1,0 +1,216 @@
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="text-3xl font-bold tracking-tight text-texto">Pacientes</h1>
+    <p class="mt-1.5 text-slate-600">
+      Encuentra los datos administrativos necesarios para agendar.
+    </p>
+  </div>
+  @if (esRecepcion) {
+    <button type="button" class="boton" (click)="abrir(null)">
+      <svg lucidePlus class="size-4"></svg>Nuevo paciente
+    </button>
+  }
+</div>
+
+<app-aviso tipo="exito" class="mt-5 empty:hidden" [texto]="aviso()" />
+<app-aviso tipo="error" class="mt-2 empty:hidden" [texto]="fallo()" />
+
+<section class="mt-5 overflow-hidden rounded-2xl border border-slate-200">
+  <header class="border-b border-slate-200 p-4">
+    <form role="search" (submit)="$event.preventDefault(); buscar()">
+      <label for="paciente-criterio" class="text-sm font-semibold text-slate-800"
+        >Identificación o apellido</label
+      >
+      <div class="mt-1.5 flex flex-wrap gap-2 sm:flex-nowrap">
+        <div class="relative w-full sm:max-w-md">
+          <svg
+            lucideSearch
+            class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-slate-500"
+          ></svg>
+          <input
+            id="paciente-criterio"
+            type="search"
+            class="campo mt-0 pl-10"
+            [formControl]="criterio"
+            autocomplete="off"
+            maxlength="80"
+            aria-describedby="error-criterio"
+            [attr.aria-invalid]="!!errorBusqueda() || null"
+          />
+        </div>
+        <button class="boton-claro" [disabled]="buscando()">Buscar</button>
+      </div>
+      <span id="error-criterio" class="error-campo" role="alert">{{ errorBusqueda() }}</span>
+    </form>
+  </header>
+
+  @if (pacientes(); as lista) {
+    <ul class="divide-y divide-slate-100">
+      @for (p of lista; track p.id) {
+        <li
+          class="flex flex-wrap items-center gap-3 p-4 text-sm transition hover:bg-fondo sm:flex-nowrap sm:gap-4"
+        >
+          <app-avatar [nombre]="nombre(p)" />
+          <div class="min-w-0 flex-1">
+            <p class="font-semibold break-words text-texto">{{ nombre(p) }}</p>
+            <p class="mt-0.5 break-words text-slate-600">
+              {{ tipos[p.tipoIdentificacion] }} {{ p.numeroIdentificacion }} ·
+              {{ p.correo ?? 'Sin correo registrado' }}
+            </p>
+            @if (p.telefono) {
+              <p class="mt-0.5 text-slate-600">Teléfono {{ p.telefono }}</p>
+            }
+            @if (p.contactoAlternativo; as c) {
+              <p class="mt-0.5 break-words text-slate-600">
+                Contacto alternativo: {{ c.nombre }} · {{ c.telefono }}
+                @if (!c.autorizado) {
+                  <strong class="text-alerta">· No usar: falta autorización</strong>
+                }
+              </p>
+            }
+          </div>
+          @if (p.contactoPendiente) {
+            <span class="etiqueta bg-amber-50 text-alerta">Contacto pendiente</span>
+          }
+          @if (esRecepcion) {
+            <button
+              type="button"
+              class="boton-claro px-3 py-2"
+              [attr.aria-label]="'Editar contacto de ' + nombre(p)"
+              (click)="abrir(p)"
+            >
+              <svg lucidePencil class="size-3.5"></svg>Editar contacto
+            </button>
+          }
+        </li>
+      } @empty {
+        <li class="flex flex-col items-center gap-3 px-4 py-12 text-center text-sm text-slate-600">
+          <svg lucideUsers class="size-8 text-slate-400"></svg>
+          <span role="status">No hay pacientes con esa identificación o apellido.</span>
+          @if (esRecepcion) {
+            <button type="button" class="boton-claro" (click)="abrir(null)">
+              Registrar paciente
+            </button>
+          }
+        </li>
+      }
+    </ul>
+    @if (lista.length === maximo) {
+      <p role="status" class="border-t border-slate-200 p-4 text-sm text-slate-600">
+        Se muestran hasta {{ maximo }} pacientes. Si falta el que buscas, escribe el apellido
+        completo o la identificación.
+      </p>
+    }
+  } @else if (!fallo()) {
+    <p role="status" class="px-4 py-12 text-center text-sm text-slate-600">
+      {{ buscando() ? 'Buscando pacientes…' : 'Busca un paciente para ver sus datos.' }}
+    </p>
+  }
+</section>
+
+@if (esRecepcion) {
+  <ng-template #entrada let-e>
+    <div class="text-sm font-semibold text-slate-800" [formGroup]="formulario">
+      <label [for]="'paciente-' + e.clave">{{ e.nombre }}</label>
+      <input
+        class="campo"
+        [id]="'paciente-' + e.clave"
+        [type]="e.tipo ?? 'text'"
+        [formControlName]="e.clave"
+        autocomplete="off"
+        [attr.maxlength]="e.maximo"
+        [attr.max]="e.tipo === 'date' ? hoy : null"
+        [attr.aria-describedby]="'error-' + e.clave"
+        [attr.aria-invalid]="!!errorDe(e.clave) || null"
+      />
+      <span [id]="'error-' + e.clave" class="error-campo">{{ errorDe(e.clave) }}</span>
+    </div>
+  </ng-template>
+
+  <dialog
+    #dialogo
+    (cancel)="$event.preventDefault(); descartar()"
+    aria-labelledby="titulo-paciente"
+    class="m-auto w-[calc(100%-2rem)] max-w-2xl rounded-3xl p-0 shadow-2xl backdrop:bg-texto/50 backdrop:backdrop-blur-sm"
+  >
+    <form [formGroup]="formulario" (ngSubmit)="guardar()">
+      <header class="flex items-start justify-between gap-4 border-b border-slate-100 p-6">
+        <div>
+          <h2 id="titulo-paciente" class="text-xl font-bold tracking-tight text-texto">
+            {{ elegido() ? 'Editar contacto' : 'Nuevo paciente' }}
+          </h2>
+          <p class="mt-1 text-sm text-slate-600">
+            @if (elegido(); as p) {
+              {{ nombre(p) }} · {{ tipos[p.tipoIdentificacion] }} {{ p.numeroIdentificacion }}
+            } @else {
+              Datos administrativos · Sin historia clínica.
+            }
+          </p>
+        </div>
+        <button type="button" class="boton-icono" aria-label="Cerrar" (click)="descartar()">
+          <svg lucideX class="size-5"></svg>
+        </button>
+      </header>
+
+      <div class="flex flex-col gap-5 p-6">
+        <div class="grid gap-5 sm:grid-cols-2">
+          @if (!elegido()) {
+            <div class="text-sm font-semibold text-slate-800">
+              <label for="paciente-tipo">Tipo de identificación</label>
+              <select id="paciente-tipo" class="campo" formControlName="tipoIdentificacion">
+                @for (t of opciones; track t) {
+                  <option [ngValue]="t">{{ tipos[t] }}</option>
+                }
+              </select>
+            </div>
+          }
+          @for (e of entradas(); track e.clave) {
+            <ng-container
+              [ngTemplateOutlet]="entrada"
+              [ngTemplateOutletContext]="{ $implicit: e }"
+            />
+          }
+        </div>
+
+        <fieldset class="rounded-2xl bg-fondo p-4">
+          <legend class="float-left mb-3 w-full text-sm font-bold text-texto">
+            Contacto alternativo (opcional)
+          </legend>
+          <div class="clear-both grid gap-5 sm:grid-cols-2">
+            @for (e of alternativo; track e.clave) {
+              <ng-container
+                [ngTemplateOutlet]="entrada"
+                [ngTemplateOutletContext]="{ $implicit: e }"
+              />
+            }
+          </div>
+          <label class="mt-4 flex cursor-pointer items-start gap-3 text-sm text-slate-800">
+            <input
+              type="checkbox"
+              formControlName="contactoAutorizado"
+              class="mt-0.5 size-5 shrink-0 accent-principal"
+              aria-describedby="error-contactoAutorizado"
+              [attr.aria-invalid]="!!errorDe('contactoAutorizado') || null"
+            />
+            El paciente autorizó usar este contacto.
+          </label>
+          <span id="error-contactoAutorizado" class="error-campo">{{
+            errorDe('contactoAutorizado')
+          }}</span>
+          <p class="mt-3 flex gap-2 text-sm text-slate-600">
+            <svg lucideInfo class="mt-0.5 size-4 shrink-0"></svg>
+            Solo para llamar si el correo falla. No recibe correos de las citas.
+          </p>
+        </fieldset>
+        <app-aviso tipo="error" class="empty:hidden" [texto]="error()" />
+      </div>
+
+      <footer class="flex justify-end gap-2 border-t border-slate-100 bg-slate-50 px-6 py-4">
+        <button type="button" class="boton-claro" (click)="descartar()">Cancelar</button>
+        <button class="boton" [disabled]="guardando()">
+          {{ guardando() ? 'Guardando…' : 'Guardar paciente' }}
+        </button>
+      </footer>
+    </form>
+  </dialog>
+}

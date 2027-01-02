@@ -47,15 +47,22 @@ export const routes: Routes = [
         canActivate: [conRol],
         data: { roles: ['Administrador'] },
       },
-      ...MENU.filter((o) => !['cuentas', 'medicos', 'horarios', 'bloqueos'].includes(o.ruta)).map(
-        (o) => ({
-          path: o.ruta,
-          loadComponent: () => import('./shared/components/panel/panel').then((m) => m.Panel),
-          canDeactivate: [hayCambios],
-          canActivate: [conRol],
-          data: { ...o, recurso: o.ruta },
-        }),
-      ),
+      {
+        path: 'pacientes',
+        loadComponent: () => import('./features/pacientes/pacientes').then((m) => m.Pacientes),
+        canDeactivate: [hayCambios],
+        canActivate: [conRol],
+        data: { roles: ['Recepcionista', 'Médico'] },
+      },
+      ...MENU.filter(
+        (o) => !['cuentas', 'medicos', 'horarios', 'bloqueos', 'pacientes'].includes(o.ruta),
+      ).map((o) => ({
+        path: o.ruta,
+        loadComponent: () => import('./shared/components/panel/panel').then((m) => m.Panel),
+        canDeactivate: [hayCambios],
+        canActivate: [conRol],
+        data: { ...o, recurso: o.ruta },
+      })),
     ],
   },
   { path: '**', redirectTo: '' },

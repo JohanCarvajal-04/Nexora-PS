@@ -4,7 +4,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Panel } from './panel';
 import { Sesion } from '../../../core/sesion';
-describe('Consulta de pacientes', () => {
+describe('Consulta de alertas', () => {
   function preparar() {
     TestBed.configureTestingModule({
       providers: [
@@ -12,7 +12,7 @@ describe('Consulta de pacientes', () => {
         provideHttpClientTesting(),
         {
           provide: ActivatedRoute,
-          useValue: { snapshot: { data: { titulo: 'Pacientes', recurso: 'pacientes' } } },
+          useValue: { snapshot: { data: { titulo: 'Alertas', recurso: 'alertas' } } },
         },
         { provide: Sesion, useValue: { rol: () => 'Médico' } },
       ],
@@ -22,13 +22,13 @@ describe('Consulta de pacientes', () => {
     return {
       vista,
       html: vista.nativeElement as HTMLElement,
-      peticion: TestBed.inject(HttpTestingController).expectOne('/api/v1/pacientes'),
+      peticion: TestBed.inject(HttpTestingController).expectOne('/api/v1/alertas'),
     };
   }
-  it('distingue carga y vacío, sin alta para el médico', () => {
+  it('distingue carga y vacío, sin botón de alta', () => {
     const { vista, html, peticion } = preparar();
     expect(html.textContent).toContain('Cargando');
-    expect(html.textContent).not.toContain('Nuevo paciente');
+    expect(html.textContent).not.toContain('Nuev');
     peticion.flush([]);
     vista.detectChanges();
     expect(html.textContent).toContain('No hay resultados');
