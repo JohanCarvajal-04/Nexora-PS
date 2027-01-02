@@ -22,7 +22,7 @@ No se autoriza la liberación con verificaciones pendientes. Ningún estándar s
 |ED-09|Migraciones reproducibles|No|Fuera de capa|Flyway pertenece al backend. Sin cambios de migración.|
 |ED-10|Acceso a datos|No|Fuera de capa|JPA y transacciones competen al servidor. Angular usa HTTP.|
 |ED-11|Sistema de diseño centralizado|Sí|Aplicado|src/styles.css, Tailwind, paleta ED-11, fuente Inter local y espaciado. Pendiente inspección visual final.|
-|ED-12|Componentes e iconografía|Sí|Parcial|Panel y logo en shared/components. Radios en styles.css. LucidePlus de @lucide/angular. Pendiente cotejar el logo original.|
+|ED-12|Componentes e iconografía|Sí|Parcial|Panel y logo en shared/components. Radios en styles.css. LucidePlus de @lucide/angular. Logo cotejado con «Logo Nexora».|
 |ED-13|Formularios y retroalimentación|Sí|Parcial|Reactive Forms, formularios de pacientes y cuentas, mensajes de campo y estados en panel.html. Falta probar todos los estados en navegador.|
 |ED-14|Adaptabilidad y accesibilidad|Sí|Parcial|Reglas sm y md, dialog nativo, foco visible y movimiento reducido. Cinco pares cromáticos verificados. Falta teclado, lector de pantalla y tamaños reales.|
 |ED-15|Validación de entradas|Compartido|Parcial|panel/formulario.ts y pruebas/verificar.mjs. Se exige el par de identificación y autorización de contacto. Contratos y Jakarta pendientes del servidor.|

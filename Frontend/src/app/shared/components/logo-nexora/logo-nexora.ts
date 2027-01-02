@@ -6,4 +6,6 @@ import { Component, input } from '@angular/core';
 })
 export class LogoNexora {
   readonly animado = input(false);
+  /** Para fondos del azul principal: símbolo blanco. */
+  readonly negativo = input(false);
 }
