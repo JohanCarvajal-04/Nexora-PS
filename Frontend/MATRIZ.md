@@ -56,7 +56,7 @@ Evalúa solo el módulo de pacientes, en sus tres capas. Las pruebas están en `
 |ED-11|Cumple|Solo tokens de `styles.css` y fuente Inter.|
 |ED-12|Cumple|`app-avatar`, `app-aviso` e íconos de Lucide; radios de 12, 16 y 24 px.|
 |ED-13|Cumple|Reactive Forms, error por campo y estados de carga, vacío, éxito y error, con pruebas.|
-|ED-14|Parcial|Etiquetas visibles, uso con teclado y revisión a 360 y 1280 px. Falta lector de pantalla.|
+|ED-14|Parcial|Etiquetas visibles y foco visible. Búsqueda, registro y edición completos solo con teclado. Revisión a 360 y 1280 px. Falta lector de pantalla. Al registrar desde una búsqueda sin resultados, el foco vuelve al inicio de la página.|
 |ED-15|Cumple|`formulario-paciente.ts` en la web; Jakarta Bean Validation y reglas del servicio en la API.|
 |ED-16|Cumple|`@PreAuthorize` en cada operación. Pruebas de 401 y 403 por rol.|
 |ED-17|Cumple|El módulo no maneja claves ni las incluye en el código.|
@@ -65,6 +65,6 @@ Evalúa solo el módulo de pacientes, en sus tres capas. Las pruebas están en `
 |ED-20|Cumple|Errores con `ManejadorErrores`. Los registros de la API y Nginx no guardan la identificación.|
 |ED-21|Cumple|Rama `feature/a19-gestion-pacientes` y Conventional Commits.|
 |ED-22|Pendiente|Falta la aprobación de otro integrante en el Pull Request.|
-|ED-23|Parcial|Las comprobaciones de `ci.yml` pasan en local. Falta su ejecución en GitHub Actions con el Pull Request.|
+|ED-23|Parcial|Las comprobaciones `api` y `web` pasaron en GitHub Actions (PR #40, commit 5dcfae9). Falta confirmar que GitHub bloquee la integración si fallan.|
 |ED-24|Cumple|43 pruebas de la API, 8 de la web y recorrido en navegador.|
 |ED-25|Cumple|Registro del A19, README y esta matriz.|

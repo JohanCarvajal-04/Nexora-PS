@@ -51,6 +51,7 @@ Responsable: Niurca Bone. Plazo en el cronograma: 02 al 05/01/2027. Issue #19.
 - API: 140 pruebas, 43 de ellas nuevas ([salida](pruebas_API_2027-01-02.txt)). Checkstyle sin observaciones.
 - Web: 40 pruebas, 8 de ellas nuevas, y 31 comprobaciones de `verificar` ([salida](pruebas_web_2027-01-02.txt)). Formato, ESLint y compilación sin errores.
 - Navegador: recorrido completo en Chromium con PostgreSQL 18.7, Nginx, los datos ficticios del A14 y el usuario de base de datos limitado. La edición se revisó también a 360 px de ancho.
+- Teclado: búsqueda, registro y edición completos con Tab, Espacio, Enter y Escape, con foco visible. Un detalle por mejorar: al registrar desde una búsqueda sin resultados, el foco vuelve al inicio de la página.
 
 Capturas: [búsqueda de recepción](01_recepcion_busqueda.png), [validaciones del registro](02_registro_validaciones.png) y [búsqueda del médico](03_medico_busqueda.png).
 
