@@ -1,21 +1,20 @@
-span {
+span:has(> svg) {
   display: inline-flex;
   align-items: center;
   gap: 12px;
   font-size: 24px;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .entrada circle:first-child,
   .entrada path {
     stroke-dasharray: 1;
     animation: trazar 0.8s both;
   }
-  .entrada path {
+  .entrada path + path {
     animation-delay: 0.7s;
   }
-  .entrada circle:last-child {
-    transform-origin: 39px 9px;
+  .entrada circle {
+    transform-origin: 48px 8px;
     animation: punto 0.5s 1.4s both;
   }
   .entrada b {

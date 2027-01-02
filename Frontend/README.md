@@ -64,8 +64,8 @@ No liberar hasta disponer de OpenAPI y verificar la integración completa.
 ## Diseño y usabilidad
 
 Se consultaron el SRS adjunto, la migración física, los controladores y el prototipo v2 del repositorio.
-Los adjuntos v3 y Logo Nexora solo devolvieron texto visible. La fuente Inter y Lucide proceden de las dependencias del equipo.
-El SVG y sus tiempos son provisionales. Pendiente cotejar con los originales .
+El adjunto v3 solo devolvió texto visible. El logo y el ícono de la pestaña siguen «Logo Nexora». La fuente Inter y Lucide proceden de las dependencias del equipo.
+Los tiempos de la animación del logo son provisionales.
 
 | Heurística | Interfaz y problema | Cambio |
 |---|---|---|

@@ -9,7 +9,7 @@
         class="absolute -top-24 -right-24 size-80 rounded-full bg-white/10"
         aria-hidden="true"
       ></div>
-      <app-logo-nexora [animado]="true" class="relative" />
+      <app-logo-nexora [animado]="true" [negativo]="true" class="relative" />
 
       <!-- Dibujo de una agenda; no son datos reales. -->
       <div class="relative flex flex-col gap-3" aria-hidden="true">
@@ -42,7 +42,7 @@
       [formGroup]="formulario"
       (ngSubmit)="ingresar()"
     >
-      <app-logo-nexora [animado]="true" class="mb-2 text-texto md:hidden" />
+      <app-logo-nexora [animado]="true" class="mb-2 md:hidden" />
       <div>
         <h1 class="text-3xl font-bold tracking-tight text-texto">Iniciar sesión</h1>
         <p class="mt-2 text-sm text-slate-600">Accede al espacio de trabajo de tu equipo.</p>
