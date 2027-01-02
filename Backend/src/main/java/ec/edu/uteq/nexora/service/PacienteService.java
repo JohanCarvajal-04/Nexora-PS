@@ -2,6 +2,7 @@ package ec.edu.uteq.nexora.service;
 
 import ec.edu.uteq.nexora.repository.Paciente;
 import ec.edu.uteq.nexora.repository.PacienteRepository;
+import java.text.Normalizer;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Locale;
@@ -41,8 +42,13 @@ public class PacienteService {
     @Transactional(readOnly = true)
     public List<Paciente> buscar(String criterio) {
         String limpio = criterio.strip();
+        String apellidos = sinTildes(limpio);
+        if (apellidos.isBlank()) {
+            // Solo había tildes sueltas: una búsqueda vacía traería a todos.
+            return List.of();
+        }
         // Sin esto, "%" y "_" funcionarían como comodines y traerían a todos.
-        String literal = limpio.replaceAll("([\\\\%_])", "\\\\$1");
+        String literal = apellidos.replaceAll("([\\\\%_])", "\\\\$1");
         return pacientes.buscar(mayusculas(limpio), "%" + literal + "%", MAXIMO);
     }
 
@@ -101,6 +107,11 @@ public class PacienteService {
         if (alternativo != null) {
             paciente.autorizarContacto(alternativo.nombre().strip(), alternativo.telefono());
         }
+    }
+
+    /** "García" pasa a "garcia"; PacienteRepository hace lo mismo con los apellidos guardados. */
+    private static String sinTildes(String texto) {
+        return Normalizer.normalize(texto, Normalizer.Form.NFD).replaceAll("\\p{M}", "").toLowerCase(Locale.ROOT);
     }
 
     private static String mayusculas(String numero) {
