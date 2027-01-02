@@ -33,7 +33,10 @@ export class Confirmacion {
   }
   enviar(decision?: 'confirmar' | 'rechazar') {
     if (!this.codigo || this.cargando()) return;
-    if (decision && this.resultado().estado !== 'valido') return;
+    const { estado } = this.resultado();
+    // Quien ya confirmó todavía puede rechazar antes de la cita (A12, SD-06).
+    const puede = estado === 'valido' || (estado === 'Confirmada' && decision === 'rechazar');
+    if (decision && !puede) return;
     if (decision === 'rechazar' && !confirm('¿Rechazar la asistencia y cancelar la cita?')) return;
     this.cargando.set(true);
     this.http

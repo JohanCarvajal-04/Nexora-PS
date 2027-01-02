@@ -1,4 +1,3 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectorRef, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -11,7 +10,7 @@ import {
   LucideX,
 } from '@lucide/angular';
 import { Observable, finalize } from 'rxjs';
-import { explicar, mensaje } from '../../core/errores';
+import { mensaje } from '../../core/errores';
 import { Sesion } from '../../core/sesion';
 import { Avatar } from '../../shared/components/avatar';
 import { Aviso } from '../../shared/components/aviso';
@@ -111,7 +110,7 @@ export class Pacientes {
       .pipe(finalize(() => this.buscando.set(false)))
       .subscribe({
         next: (p) => this.pacientes.set(p),
-        error: (e) => this.fallo.set(motivo(e)),
+        error: (e) => this.fallo.set(mensaje(e)),
       });
   }
 
@@ -184,7 +183,7 @@ export class Pacientes {
         this.cerrar();
         exito(p);
       },
-      error: (e) => this.error.set(motivo(e)),
+      error: (e) => this.error.set(mensaje(e)),
     });
   }
 
@@ -192,9 +191,4 @@ export class Pacientes {
     this.formulario.markAsPristine();
     this.dialogo().nativeElement.close();
   }
-}
-
-/** Spring responde en inglés cuando falla la validación de un campo. */
-function motivo(e: HttpErrorResponse) {
-  return e.status === 400 ? explicar(e) : mensaje(e);
 }

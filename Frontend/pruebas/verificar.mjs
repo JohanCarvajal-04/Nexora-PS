@@ -80,17 +80,19 @@ for (const codigo of ['revocado', 'vencido', 'utilizado', 'invalido']) {
     assert.equal((await pedir('enlaces/consultas', { codigo })).estado, codigo),
   );
 }
-test('Respuesta de un solo uso', async () => {
+test('Quien confirmó todavía puede rechazar, y luego no hay más respuestas', async () => {
   const codigo = 'valido';
+  const responder = async (decision) =>
+    (await pedir('enlaces/respuestas', { codigo, decision })).estado;
   assert.equal((await pedir('enlaces/consultas', { codigo })).estado, 'valido');
-  assert.equal(
-    (await pedir('enlaces/respuestas', { codigo, decision: 'rechazar' })).estado,
-    'Cancelada',
-  );
-  assert.equal(
-    (await pedir('enlaces/respuestas', { codigo, decision: 'confirmar' })).estado,
-    'utilizado',
-  );
+  assert.equal(await responder('confirmar'), 'Confirmada');
+  assert.equal((await pedir('enlaces/consultas', { codigo })).estado, 'Confirmada');
+  assert.equal(await responder('rechazar'), 'Cancelada');
+  assert.equal(await responder('confirmar'), 'Cancelada');
+});
+test('Solo se anuncian como listas las pantallas con API', () => {
+  const listas = [...MENU.matchAll(/lista: true,\s+ruta: '(\w+)'/g)].map((m) => m[1]);
+  assert.deepEqual(listas.sort(), ['bloqueos', 'cuentas', 'horarios', 'medicos', 'pacientes']);
 });
 function luminancia(hex) {
   const rgb = hex

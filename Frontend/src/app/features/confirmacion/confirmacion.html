@@ -14,7 +14,10 @@
     </div>
   } @else {
     <p role="status">{{ mensajes[resultado().estado] ?? mensajes['invalido'] }}</p>
-    @if (resultado().estado === 'error') {
+    @if (resultado().estado === 'Confirmada') {
+      <p class="my-4">{{ resultado().detalle }}</p>
+      <button class="boton-claro" (click)="enviar('rechazar')">Rechazar cita</button>
+    } @else if (resultado().estado === 'error') {
       <button class="boton-claro" (click)="enviar()">Reintentar</button>
     }
   }
