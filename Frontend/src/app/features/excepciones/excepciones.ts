@@ -26,6 +26,11 @@ export const EXCEPCIONES: Vista = {
       tipo: 'time',
     },
     {
+      clave: 'consulta',
+      nombre: 'Consulta',
+      opciones: ['Primera consulta', 'Seguimiento'],
+    },
+    {
       clave: 'justificacion',
       nombre: 'Justificación',
       tipo: 'text',
@@ -37,7 +42,7 @@ export const EXCEPCIONES: Vista = {
       {
         clave: 'respuesta',
         nombre: 'Decisión',
-        opciones: ['Autorizar', 'Rechazar'],
+        opciones: ['Autorizada', 'Denegada'],
       },
       {
         clave: 'motivo',

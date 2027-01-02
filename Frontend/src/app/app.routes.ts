@@ -1,11 +1,28 @@
-import { Routes } from '@angular/router';
-import { MENU } from './core/menu';
+import { Route, Routes } from '@angular/router';
+import { SIMULADO } from '../entornos/entorno';
+import { MENU, OpcionMenu } from './core/menu';
 import { conRol, conSesion, sinSesion } from './core/sesion';
 import { Cuentas } from './features/cuentas/cuentas';
 import { Inicio } from './features/inicio/inicio';
 import { Login } from './features/login/login';
 import { Marco } from './core/marco';
 import { hayCambios } from './core/cambios';
+
+/** Un módulo sin API se muestra en construcción; en desarrollo se puede ver su simulación. */
+export function provisional(o: OpcionMenu, simulado = SIMULADO): Route {
+  const comun = { path: o.ruta, canActivate: [conRol], data: { ...o, recurso: o.ruta } };
+  return simulado
+    ? {
+        ...comun,
+        loadComponent: () => import('./shared/components/panel/panel').then((m) => m.Panel),
+        canDeactivate: [hayCambios],
+        resolve: { vista: () => import('./features/vistas').then((m) => m.VISTAS[o.ruta]) },
+      }
+    : {
+        ...comun,
+        loadComponent: () => import('./features/pendiente/pendiente').then((m) => m.Pendiente),
+      };
+}
 
 export const routes: Routes = [
   {
@@ -54,15 +71,7 @@ export const routes: Routes = [
         canActivate: [conRol],
         data: { roles: ['Recepcionista', 'Médico'] },
       },
-      ...MENU.filter(
-        (o) => !['cuentas', 'medicos', 'horarios', 'bloqueos', 'pacientes'].includes(o.ruta),
-      ).map((o) => ({
-        path: o.ruta,
-        loadComponent: () => import('./shared/components/panel/panel').then((m) => m.Panel),
-        canDeactivate: [hayCambios],
-        canActivate: [conRol],
-        data: { ...o, recurso: o.ruta },
-      })),
+      ...MENU.filter((o) => !o.lista).map((o) => provisional(o)),
     ],
   },
   { path: '**', redirectTo: '' },

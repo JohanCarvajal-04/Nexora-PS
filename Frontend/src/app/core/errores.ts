@@ -9,23 +9,23 @@ export const errores: HttpInterceptorFn = (peticion, siguiente) =>
       return throwError(() => error);
     }),
   );
-export function explicar(error: HttpErrorResponse) {
-  switch (error.status) {
-    case 403:
-      return 'Tu cuenta no tiene permiso para esta acción.';
-    case 409:
-      return 'Ya existe un registro o cambió su versión. Revisa la identificación y actualiza los datos.';
+/** Textos propios de Spring, en inglés. */
+const DE_SPRING = /^(Invalid request|Failed to|No static resource)/;
+
+/** Muestra el motivo que envía la API, si está escrito para el usuario. */
+export function mensaje(e: HttpErrorResponse): string {
+  if (e.status === 0 || e.status >= 500)
+    return 'No se pudo conectar con el servidor. Intenta de nuevo.';
+  const detalle: string | undefined = e.error?.detail;
+  if (detalle && !DE_SPRING.test(detalle)) return detalle;
+  switch (e.status) {
     case 400:
       return 'Revisa los valores y formatos indicados.';
+    case 403:
+      return 'Tu cuenta no tiene permiso para esta acción.';
     case 404:
-      return 'Recurso no disponible. Consulta con administración.';
+      return 'Este recurso no está disponible.';
     default:
-      return 'No se pudo completar la operación. Inténtalo nuevamente.';
+      return 'No se pudo completar la acción.';
   }
-}
-/** Muestra el motivo que envía la API. */
-export function mensaje(e: HttpErrorResponse): string {
-  return e.status === 0 || e.status >= 500
-    ? 'No se pudo conectar con el servidor. Intenta de nuevo.'
-    : (e.error?.detail ?? 'No se pudo completar la acción.');
 }

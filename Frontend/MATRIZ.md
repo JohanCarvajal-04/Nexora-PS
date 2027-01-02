@@ -1,6 +1,6 @@
 # NEXORA · Matriz de cumplimiento de la capa de presentación
 
-Versión 0.2.0 · 02/01/2027 · Agrega la sección del A19. La tabla general es del 31/12/2026, rama `feature/presentacion`
+Versión 0.3.0 · 02/01/2027 · Actualiza la sección del A19 y las filas ED-06, ED-08, ED-09, ED-20, ED-23 y ED-24. La tabla general es del 31/12/2026, rama `feature/presentacion`
 
 Fuente normativa íntegra: NEXORA, Estándares de desarrollo de software, versión 2.1 del 17/12/2026, páginas 1 a 7.
 Los nombres reproducen los del documento vigente. Las evidencias describen esta implementación y no sustituyen ninguna disposición.
@@ -16,7 +16,7 @@ No se autoriza la liberación con verificaciones pendientes. Ningún estándar s
 |ED-03|Nomenclatura de código|Sí|Revisado|LogoNexora, Campo, fechaLocal, ESTADOS y app-panel. Archivos propios en kebab-case y nombres convencionales de Angular.|
 |ED-04|Formato y estilo|Sí|Revisado|.editorconfig, .prettierrc y Prettier 3.8.4. Comprobación de longitud en src.|
 |ED-05|Legibilidad y modularidad|Sí|Parcial|Definiciones por funcionalidad, constructor de controles y servicio de recursos. Pendiente revisión independiente de mantenibilidad.|
-|ED-06|Análisis estático|Sí|Parcial|strict y strictTemplates activos. La compilación alternativa previa no cubre la integración completa. ESLint configurado en eslint.config.js, pendiente de instalación y ejecución.|
+|ED-06|Análisis estático|Sí|Cumple|strict y strictTemplates activos. ESLint y compilación con Angular 22.3 sin errores.|
 |ED-07|Nomenclatura de base de datos|No|Fuera de capa|Corresponde a los objetos PostgreSQL. Sin cambios SQL.|
 |ED-08|Integridad de datos|No|Fuera de capa|La restricción de identificación corresponde a la base. El simulador no sustituye la unicidad.|
 |ED-09|Migraciones reproducibles|No|Fuera de capa|Flyway pertenece al backend. Sin cambios de migración.|
@@ -30,11 +30,11 @@ No se autoriza la liberación con verificaciones pendientes. Ningún estándar s
 |ED-17|Protección de credenciales y secretos|Compartido|Parcial|Token en memoria y limpieza de claves. Sin claves reales en el cambio. Hash y variables de servidor sin evaluar.|
 |ED-18|Protección de comunicaciones y datos|Compartido|Parcial|Interpolación Angular, cabecera Bearer limitada y datos ficticios. Pendientes HTTPS, CORS, CSRF y expiración en despliegue.|
 |ED-19|Convenciones de API|Compartido|Parcial|src/entornos/base.ts, proxy.conf.json y nginx.conf. Interfaz /api/v1/ nativa de A17/A18. Faltan OpenAPI y validación integral.|
-|ED-20|Excepciones y registro técnico|Compartido|Parcial|core/errores.ts y sesion.ts. Registro por método y estado, sin cuerpos ni URL. Falta validar errores y registros Spring.|
+|ED-20|Excepciones y registro técnico|Compartido|Parcial|core/errores.ts y sesion.ts. Registro por método y estado, sin cuerpos ni URL. mensaje() sustituye los textos en inglés de Spring hasta que la API responda en español.|
 |ED-21|Control de versiones|Equipo|Parcial|Rama independiente feature/presentacion basada en 77d99a3. Falta confirmar protección, estrategia de ramas y publicación SemVer.|
 |ED-22|Revisión de código|Equipo|Pendiente|Se requiere Issue, PR, aprobación independiente y resolución de observaciones antes de integrar.|
-|ED-23|Integración y entorno reproducible|Equipo|Parcial|.github/workflows/ci.yml, package-lock.json y Dockerfile. Falta ejecutar CI, configurar controles obligatorios.|
-|ED-24|Pruebas y criterios de calidad|Sí|Parcial|pruebas/verificar.mjs y archivos spec.ts. Faltan Vitest oficial, pruebas integradas, interfaz y revisión de defectos críticos y altos.|
+|ED-23|Integración y entorno reproducible|Equipo|Parcial|.github/workflows/ci.yml, package-lock.json y Dockerfile. CI se ejecuta en cada PR. Falta configurar controles obligatorios.|
+|ED-24|Pruebas y criterios de calidad|Sí|Parcial|pruebas/verificar.mjs y archivos spec.ts. Vitest se ejecuta en CI. Falta la revisión de defectos críticos y altos.|
 |ED-25|Documentación técnica|Sí|Parcial|README.md y matriz versionados. Contratos provisionales documentados. OpenAPI final pendiente.|
 
 ## A19 · Gestión de pacientes (02/01/2027)
@@ -50,13 +50,13 @@ Evalúa solo el módulo de pacientes, en sus tres capas. Las pruebas están en `
 |ED-05|Cumple|Servicio HTTP, formulario y pantalla separados. Se retiró el código de pacientes del panel genérico.|
 |ED-06|Cumple|ESLint y Checkstyle sin observaciones; TypeScript estricto.|
 |ED-07|No cumple, heredado|El A9 aprobado usa tablas en singular y no nombra las claves primarias. El A19 no crea objetos en la base.|
-|ED-08|Cumple|`uq_paciente_identificacion`, `uq_contacto_paciente` y `fk_contacto_paciente`. Probado con dos registros a la vez.|
-|ED-09|Cumple|Sin cambios de esquema; las migraciones V1 a V4 no se tocaron.|
+|ED-08|Cumple|`uq_paciente_identificacion`, `uq_contacto_paciente`, `fk_contacto_paciente` y `ck_paciente_tipo_identificacion` (V5). Probado con dos registros a la vez.|
+|ED-09|Cumple|`V5__tipo_identificacion.sql`; las migraciones V1 a V4 no se tocaron.|
 |ED-10|Cumple|Consultas JPA con parámetros y `@Transactional` en registro y actualización.|
 |ED-11|Cumple|Solo tokens de `styles.css` y fuente Inter.|
 |ED-12|Cumple|`app-avatar`, `app-aviso` e íconos de Lucide; radios de 12, 16 y 24 px.|
 |ED-13|Cumple|Reactive Forms, error por campo y estados de carga, vacío, éxito y error, con pruebas.|
-|ED-14|Parcial|Etiquetas visibles, uso con teclado y revisión a 360 y 1280 px. Falta lector de pantalla.|
+|ED-14|Parcial|Etiquetas visibles y foco visible. Búsqueda, registro y edición completos solo con teclado. Revisión a 360 y 1280 px. Falta lector de pantalla. Al registrar desde una búsqueda sin resultados, el foco vuelve al inicio de la página.|
 |ED-15|Cumple|`formulario-paciente.ts` en la web; Jakarta Bean Validation y reglas del servicio en la API.|
 |ED-16|Cumple|`@PreAuthorize` en cada operación. Pruebas de 401 y 403 por rol.|
 |ED-17|Cumple|El módulo no maneja claves ni las incluye en el código.|
@@ -65,6 +65,6 @@ Evalúa solo el módulo de pacientes, en sus tres capas. Las pruebas están en `
 |ED-20|Cumple|Errores con `ManejadorErrores`. Los registros de la API y Nginx no guardan la identificación.|
 |ED-21|Cumple|Rama `feature/a19-gestion-pacientes` y Conventional Commits.|
 |ED-22|Pendiente|Falta la aprobación de otro integrante en el Pull Request.|
-|ED-23|Parcial|Las comprobaciones de `ci.yml` pasan en local. Falta su ejecución en GitHub Actions con el Pull Request.|
-|ED-24|Cumple|43 pruebas de la API, 8 de la web y recorrido en navegador.|
+|ED-23|Parcial|Las comprobaciones `api` y `web` pasaron en GitHub Actions (PR #40, commit 5dcfae9). Falta confirmar que GitHub bloquee la integración si fallan.|
+|ED-24|Cumple|49 pruebas de la API, 8 de la web y recorrido en navegador.|
 |ED-25|Cumple|Registro del A19, README y esta matriz.|

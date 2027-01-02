@@ -212,7 +212,7 @@ describe('Pacientes', () => {
       telefono: '0990000104',
       autorizado: true,
     });
-    peticion.flush({ detail: 'x' }, { status: 400, statusText: 'x' });
+    peticion.flush({ detail: 'Invalid request content.' }, { status: 400, statusText: 'x' });
     await pagina.whenStable();
     expect(html.querySelector('dialog')!.textContent).toContain('Revisa los valores');
   });

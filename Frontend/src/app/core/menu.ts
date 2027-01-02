@@ -16,14 +16,13 @@ export interface OpcionMenu {
   descripcion: string;
   icono: LucideIcon;
   roles: Rol[];
-  /** Se marca cuando el módulo ya tiene su pantalla. */
+  /** Se marca cuando el módulo ya tiene su pantalla y su API. */
   lista?: boolean;
 }
 
 /** Menú de cada rol según el prototipo (A13). */
 export const MENU: OpcionMenu[] = [
   {
-    lista: true,
     ruta: 'agenda',
     titulo: 'Agenda',
     descripcion: 'Citas del día y disponibilidad de los médicos.',
@@ -39,7 +38,6 @@ export const MENU: OpcionMenu[] = [
     roles: ['Recepcionista', 'Médico'],
   },
   {
-    lista: true,
     ruta: 'alertas',
     titulo: 'Alertas',
     descripcion: 'Citas que necesitan seguimiento.',
@@ -79,7 +77,6 @@ export const MENU: OpcionMenu[] = [
     roles: ['Administrador'],
   },
   {
-    lista: true,
     ruta: 'excepciones',
     titulo: 'Excepciones',
     descripcion: 'Solicitud y resolución de sobrecupos.',
@@ -87,7 +84,6 @@ export const MENU: OpcionMenu[] = [
     roles: ['Administrador', 'Médico', 'Recepcionista'],
   },
   {
-    lista: true,
     ruta: 'reportes',
     titulo: 'Reportes',
     descripcion: 'Resultados de la atención por periodo.',

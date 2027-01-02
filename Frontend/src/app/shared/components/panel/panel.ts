@@ -3,10 +3,9 @@ import { Component, ElementRef, HostListener, inject, signal, viewChild } from '
 import { ActivatedRoute } from '@angular/router';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
-import { Campo, Registro, Recursos } from '../../../core/recursos';
+import { Campo, Registro, Recursos, Vista } from '../../../core/recursos';
 import { Sesion } from '../../../core/sesion';
-import { explicar } from '../../../core/errores';
-import { VISTAS } from '../../../features/vistas';
+import { mensaje } from '../../../core/errores';
 import { SIMULADO } from '../../../../entornos/entorno';
 import { construir, validar, fechaLocal } from './formulario';
 @Component({
@@ -21,7 +20,7 @@ export class Panel {
   private dialogo = viewChild.required<ElementRef<HTMLDialogElement>>('modal');
   readonly recurso: string = this.datos['recurso'];
   readonly titulo: string = this.datos['titulo'];
-  readonly vista = VISTAS[this.recurso];
+  readonly vista: Vista = this.datos['vista'];
   readonly rol = inject(Sesion).rol();
   readonly simulado = SIMULADO;
   readonly agenda = this.recurso === 'agenda';
@@ -51,7 +50,7 @@ export class Panel {
       .pipe(finalize(() => this.carga.set(false)))
       .subscribe({
         next: (filas) => this.filas.set(filas),
-        error: (e) => this.fallo.set(explicar(e)),
+        error: (e) => this.fallo.set(mensaje(e)),
       });
   }
   periodo() {
@@ -83,7 +82,7 @@ export class Panel {
       (this.rol !== 'Administrador' || f.estado !== 'Pendiente')
     )
       return [];
-    if (this.recurso === 'alertas' && f.estado === 'Gestionada') return [];
+    if (this.recurso === 'alertas' && f.estado === 'Resuelta') return [];
     return Object.keys(this.vista.acciones ?? {});
   }
   abrir(accion: string, fila?: Registro) {
@@ -142,7 +141,7 @@ export class Panel {
           this.aviso.set('Cambios guardados.');
           this.cargar();
         },
-        error: (e) => this.error.set(explicar(e)),
+        error: (e) => this.error.set(mensaje(e)),
       });
   }
 }

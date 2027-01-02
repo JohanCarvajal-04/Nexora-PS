@@ -59,7 +59,7 @@ function construirFila(
     case 'excepciones':
       return { ...fila, estado: v['respuesta'] || 'Pendiente' };
     case 'alertas':
-      return { ...anterior!, estado: 'Gestionada' };
+      return { ...anterior!, estado: 'Resuelta' };
     default:
       return fila;
   }
@@ -79,12 +79,14 @@ export const simular: HttpInterceptorFn = (peticion, siguiente) => {
     const estado =
       ENLACES.get(codigo) ??
       (['valido', 'utilizado', 'revocado', 'vencido'].includes(codigo) ? codigo : 'invalido');
-    if (estado !== 'valido') return responder({ estado });
-    if (v['decision']) {
-      ENLACES.set(codigo, 'utilizado');
-      return responder({ estado: v['decision'] === 'confirmar' ? 'Confirmada' : 'Cancelada' });
+    const detalle = HOY + ' · 10:00 · Consultorio de prueba';
+    if (estado === 'valido' || (estado === 'Confirmada' && v['decision'] === 'rechazar')) {
+      if (!v['decision']) return responder({ estado, detalle });
+      const respuesta = v['decision'] === 'confirmar' ? 'Confirmada' : 'Cancelada';
+      ENLACES.set(codigo, respuesta);
+      return responder({ estado: respuesta, detalle });
     }
-    return responder({ estado, detalle: HOY + ' · 10:00 · Consultorio de prueba' });
+    return responder(estado === 'Confirmada' ? { estado, detalle } : { estado });
   }
   const filas = (DATOS[recurso] ??= []);
   if (peticion.method === 'GET') return responder([...filas]);

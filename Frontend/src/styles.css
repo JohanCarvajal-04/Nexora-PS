@@ -16,6 +16,8 @@
   --color-error: #991b1b;
   --color-error-suave: #fef2f2;
   --color-alerta: #92400e;
+  --color-alerta-suave: #fffbeb;
+  --color-marca: #38bdf8;
 }
 
 @layer components {
@@ -87,7 +89,7 @@
 }
 .aviso {
   color: var(--color-alerta);
-  background: #fffbeb;
+  background: var(--color-alerta-suave);
   padding: 12px;
   border-radius: 12px;
 }

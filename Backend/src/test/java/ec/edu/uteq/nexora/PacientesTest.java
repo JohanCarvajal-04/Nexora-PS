@@ -1,6 +1,7 @@
 package ec.edu.uteq.nexora;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -193,7 +194,24 @@ class PacientesTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"%", "_", "\\", "' or 1=1 --"})
+    @ValueSource(strings = {"garcia nunez", "GARCÍA", "García Núñez", "nuñez"})
+    void laBusquedaNoDistingueTildes(String q) throws Exception {
+        registrar(cedula("9900000001", "García Núñez"));
+        registrar(cedula("9900000002", "Demo"));
+        buscar(q, recepcion).andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].apellidos").value("García Núñez"));
+    }
+
+    @Test
+    void laBaseRechazaOtroTipoDeIdentificacion() {
+        assertThatThrownBy(() -> sql.update("insert into nexora.paciente (tipo_identificacion, "
+                + "numero_identificacion, nombres, apellidos, fecha_nacimiento, direccion, telefono) values "
+                + "('Licencia', '1', 'Luna', 'Demo', '1990-01-01', 'd', '0990000001')"))
+                .hasMessageContaining("ck_paciente_tipo_identificacion");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"%", "_", "\\", "' or 1=1 --", "\u0301"})
     void losComodinesSeBuscanComoTexto(String q) throws Exception {
         registrar(cedula("9900000001", "Demo"));
         buscar(q, recepcion).andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(0)));

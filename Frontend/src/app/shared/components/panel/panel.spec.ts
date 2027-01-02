@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Panel } from './panel';
+import { ALERTAS } from '../../../features/alertas/alertas';
 import { Sesion } from '../../../core/sesion';
 describe('Consulta de alertas', () => {
   function preparar() {
@@ -12,7 +13,9 @@ describe('Consulta de alertas', () => {
         provideHttpClientTesting(),
         {
           provide: ActivatedRoute,
-          useValue: { snapshot: { data: { titulo: 'Alertas', recurso: 'alertas' } } },
+          useValue: {
+            snapshot: { data: { titulo: 'Alertas', recurso: 'alertas', vista: ALERTAS } },
+          },
         },
         { provide: Sesion, useValue: { rol: () => 'Médico' } },
       ],

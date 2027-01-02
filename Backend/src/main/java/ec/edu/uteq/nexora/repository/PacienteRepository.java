@@ -14,11 +14,13 @@ public interface PacienteRepository extends JpaRepository<Paciente, Long> {
 
     boolean existsByTipoIdentificacionAndNumeroIdentificacion(String tipo, String numero);
 
-    /** El número debe ser exacto; los apellidos pueden ir incompletos (A12, SD-02). */
+    /** El número debe ser exacto; los apellidos pueden ir incompletos y sin tildes (A12, SD-02). */
     @EntityGraph(attributePaths = "contacto")
     @Query("""
             select p from Paciente p
-            where p.numeroIdentificacion = :numero or lower(p.apellidos) like lower(:apellidos) escape '\\'
+            where p.numeroIdentificacion = :numero
+                or cast(function('translate', lower(p.apellidos), 'áéíóúüñ', 'aeiouun') as string)
+                    like :apellidos escape '\\'
             order by p.apellidos, p.nombres, p.id""")
     List<Paciente> buscar(String numero, String apellidos, Limit limite);
 
