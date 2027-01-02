@@ -72,10 +72,29 @@ Capturas: [búsqueda de recepción](01_recepcion_busqueda.png), [validaciones de
 - No se puede quitar un contacto alternativo ni retirar su autorización. El SRS solo habla de registrar o actualizar (política pendiente en AO-07).
 
 **Limitaciones**
-- La búsqueda distingue tildes: «Cedeno» no encuentra «Cedeño».
 - Corregir un nombre o una identificación mal escritos no está en el SRS y no está hecho.
 
 **Pendiente**
 - Revisión por otro integrante (ED-22) y revisión técnica formal.
 - HTTPS (RNF-03), con el despliegue del A31.
 - Medir RNF-01 con 20 usuarios a la vez.
+
+## Correcciones tras la revisión del código (02/01/2027)
+
+**Hecho**
+- La búsqueda ya no distingue tildes ni la ñ: «Cedeno» encuentra «Cedeño».
+- `V5__tipo_identificacion.sql`: la base solo acepta Cedula, Pasaporte u Otro (ED-08). V1 a V4 no cambian. **El número V5 queda ocupado.**
+- Agenda, Alertas, Excepciones y Reportes se muestran en construcción, porque todavía no tienen API. En desarrollo se sigue viendo su simulación.
+- Pantalla del enlace: quien ya confirmó todavía puede rechazar (A12, SD-06).
+- La simulación usa los estados del A9 (Resuelta, Autorizada, Denegada) y el sobrecupo pide el tipo de consulta.
+- Una sola función para los mensajes de error, `mensaje()`. No muestra los textos en inglés de Spring.
+- El panel compartido ya no depende de las pantallas, y dos colores pasan a ser tokens (ED-11).
+
+**Pruebas**
+- API: 146, 6 de ellas nuevas. Web: 44, 4 de ellas nuevas, y 32 comprobaciones de `verificar`. Checkstyle, formato, ESLint y compilación sin errores.
+- V5 se aplicó también sobre una base con los datos ficticios del A14.
+- Navegador: las pantallas en construcción y la del enlace, con la compilación final y respuestas simuladas de la API.
+
+**No se hizo**
+- Exigir en la base que el contacto alternativo esté autorizado (RN-11). Los datos ficticios del A14 incluyen uno sin autorización, y el grupo todavía debe decidir cómo se retira.
+- Cambiar los nombres de las tablas (ED-07): afecta al código de todos.

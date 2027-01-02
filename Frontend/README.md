@@ -1,6 +1,6 @@
 # NEXORA · Capa de presentación
 
-Versión documental 0.2.0 · 02/01/2027 · Incluye la gestión de pacientes (A19).
+Versión documental 0.3.0 · 02/01/2027 · Módulos sin API en construcción y mensajes de error unificados.
 Esta revisión organiza el frontend existente, introduce formularios por funcionalidad y documenta la comprobación ED-01 a ED-25 en MATRIZ.md.
 
 ## Instalación y ejecución
@@ -16,6 +16,7 @@ npm start
 Abrir http://localhost:4200. Login y cuentas requieren la API de A17 y A18 en localhost:8080 y una cuenta habilitada.
 La sesión se mantiene en memoria. Al recargar se debe iniciar sesión otra vez.
 Para la pantalla sin cuenta usar /confirmar#valido en desarrollo. También se reconocen utilizado, vencido y revocado.
+Quien confirmó todavía puede rechazar (A12, SD-06).
 Otros fragmentos representan enlaces inválidos. Usar únicamente datos ficticios.
 
 ```sh
@@ -25,18 +26,16 @@ npm test -- --watch=false
 npm run build
 ```
 
-Se ejecutaron 27 comprobaciones locales con Node 24.13.0, Angular 22.0.2 y TypeScript 6.0.3 en un directorio aislado.
-Todas pasaron. La compilación anterior solo cubrió la copia independiente. Se requiere validar el conjunto integrado con Angular 22.3.
-La compilación integrada se detuvo por falta de @lucide/angular en la caché local. Los comandos de build, ESLint y Vitest no pudieron arrancar.
-No se verificaron el resultado visual, la interacción real en navegador, la API en ejecución ni la canalización de GitHub.
+GitHub Actions ejecuta formato, ESLint, pruebas y compilación en cada Pull Request.
 
 ## Organización y extensión
 
 Angular constituye la presentación. Spring Boot conserva negocio, permisos y datos.
 En src/app, core agrupa sesión, menú, errores y comunicación. shared/components contiene panel y logo-nexora.
 core conserva el marco. features incluye acceso, cuentas y contiene campos y acciones por módulo.
-Para agregar una vista, definir su configuración Vista, registrarla en vistas.ts y declarar los roles de menú en core/menu.ts.
-Crear una ruta independiente si el flujo exige interacción propia. Añadir pruebas de permisos y estados antes del PR.
+Agenda, alertas, excepciones y reportes no tienen API: fuera de desarrollo se muestran en construcción.
+Para publicar un módulo, crear su componente en features, darle su ruta en app.routes.ts y marcar lista: true en core/menu.ts.
+Mostrar los errores de la API con mensaje(), de core/errores.ts. Añadir pruebas de permisos y estados antes del PR.
 Aplicar ED-01 a ED-25 sin cambios, TypeScript estricto, dos espacios, UTF-8, máximo 120 caracteres y selectores app-.
 
 ## Integración pendiente
