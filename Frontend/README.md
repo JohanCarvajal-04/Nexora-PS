@@ -1,6 +1,6 @@
 # NEXORA · Capa de presentación
 
-Versión documental 0.1.0 · 31/12/2026 · Base local de origin/main 77d99a3.
+Versión documental 0.2.0 · 02/01/2027 · Incluye la gestión de pacientes (A19).
 Esta revisión organiza el frontend existente, introduce formularios por funcionalidad y documenta la comprobación ED-01 a ED-25 en MATRIZ.md.
 
 ## Instalación y ejecución
@@ -48,7 +48,8 @@ Se debe validar la integración contra Spring antes de desplegar.
 |---|---|
 | POST auth/login y auth/logout, GET auth/sesion | /api/v1/auth/login, /api/v1/auth/logout y /api/v1/auth/sesion |
 | GET y POST usuarios, GET usuarios/roles, PATCH usuarios/{id} | /api/v1/usuarios y subrutas |
-| GET, POST y PATCH de pacientes, medicos, agenda, horarios, bloqueos, excepciones y alertas | Propuesta de interfaz en core/recursos.ts. Confirmar identificadores, paginación, DTO y conflictos con cada responsable |
+| GET y POST pacientes, PUT pacientes/{id}/contacto | /api/v1/pacientes (A19) |
+| GET, POST y PATCH de agenda, excepciones y alertas | Propuesta de interfaz en core/recursos.ts. Confirmar identificadores, paginación, DTO y conflictos con cada responsable |
 | GET reportes | Pendiente de totales por médico y período, separados por resultado |
 | POST enlaces/consultas y enlaces/respuestas | Propuesta de código en cuerpo y decisión explícita. El servidor debe validar versión, vigencia y uso único |
 
@@ -58,7 +59,7 @@ Los registros simulados se pierden al recargar. Las vistas de agenda ofrecen dí
 Los reportes usan un ejemplo, sin agregación real. El médico debe recibir únicamente sus citas y alertas.
 El servidor debe verificar duplicidad por tipo y número, disponibilidad, permisos por recurso, asistencia, autorizaciones,
 cancelaciones, historial, correo y cambios simultáneos. Confirmar longitudes y formatos de teléfono y cédula en el contrato.
-Las referencias a médico y paciente son provisionales. Sustituir por identificadores de catálogos autorizados.
+En agenda y excepciones, las referencias a médico y paciente son provisionales. Sustituir por identificadores de catálogos autorizados.
 No liberar hasta disponer de OpenAPI y verificar la integración completa.
 
 ## Diseño y usabilidad
