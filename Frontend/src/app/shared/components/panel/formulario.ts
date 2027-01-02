@@ -9,7 +9,6 @@ export function construir(campos: Campo[], valores: Record<string, string>) {
     if (campo.tipo === 'email')
       reglas.push(Validators.email, Validators.pattern(/^[^@\s]+@[^@\s]+\.[^@\s]+$/));
     if (campo.tipo === 'number') reglas.push(Validators.min(1), Validators.pattern(/^\d+$/));
-    if (campo.clave === 'numeroIdentificacion') reglas.push(Validators.pattern(/^[a-zA-Z0-9-]+$/));
     grupo.addControl(
       campo.clave,
       new FormControl(valores[campo.clave] ?? '', { nonNullable: true, validators: reglas }),
@@ -26,15 +25,6 @@ export function validar(grupo: ReturnType<typeof construir>) {
   function error(clave: string, texto: string) {
     grupo.get(clave)?.setErrors({ aviso: texto });
   }
-  if (v['alternativo'] || v['telefonoAlternativo'] || v['autorizado'] === 'si') {
-    if (!v['alternativo']?.trim()) error('alternativo', 'Escribe el nombre del contacto.');
-    if (!v['telefonoAlternativo'])
-      error('telefonoAlternativo', 'Escribe el teléfono del contacto.');
-    if (v['autorizado'] !== 'si') error('autorizado', 'Confirma la autorización del paciente.');
-  }
-  if (v['tipoIdentificacion'] === 'Cédula' && !/^\d{10}$/.test(v['numeroIdentificacion']))
-    error('numeroIdentificacion', 'Escribe los diez dígitos de la cédula.');
-  if (v['nacimiento'] > fechaLocal()) error('nacimiento', 'Elige una fecha que no sea futura.');
   for (const [inicio, fin] of [
     ['inicio', 'fin'],
     ['desde', 'hasta'],

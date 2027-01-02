@@ -1,6 +1,6 @@
 <header class="mb-6 flex flex-wrap items-center justify-between gap-4">
   <h1 class="text-2xl font-bold">{{ titulo }}</h1>
-  @if (vista.alta && !soloLectura && !(recurso === 'excepciones' && rol === 'Administrador')) {
+  @if (vista.alta && !(recurso === 'excepciones' && rol === 'Administrador')) {
     <button class="boton" (click)="abrir(vista.alta)">
       <svg lucidePlus class="size-5" aria-hidden="true"></svg>{{ vista.alta }}
     </button>
@@ -11,8 +11,7 @@
 }
 <div class="mb-4 flex flex-wrap items-end gap-4">
   <label class="flex-1"
-    >{{ recurso === 'pacientes' ? 'Apellido o identificación' : informes ? 'Médico' : 'Buscar' }}
-    <input class="campo" type="search" [formControl]="buscar"
+    >{{ informes ? 'Médico' : 'Buscar' }} <input class="campo" type="search" [formControl]="buscar"
   /></label>
   @if (agenda || informes) {
     <label
@@ -73,9 +72,6 @@
   <form [formGroup]="formulario" (ngSubmit)="guardar()">
     <div class="grid gap-4 sm:grid-cols-2">
       @for (campo of campos; track campo.clave) {
-        @if (campo.clave === 'alternativo') {
-          <h3 class="font-bold sm:col-span-2">Contacto alternativo opcional</h3>
-        }
         <label [for]="'campo-' + campo.clave"
           >{{ campo.nombre }} {{ campo.opcional ? '(opcional)' : '*' }}
           @if (campo.opciones) {

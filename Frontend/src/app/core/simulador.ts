@@ -5,22 +5,6 @@ import { fechaLocal } from '../shared/components/panel/formulario';
 /** Solo se importa en la configuración de desarrollo. */
 const HOY = fechaLocal();
 const DATOS: Record<string, Registro[]> = {
-  pacientes: [
-    {
-      id: '1',
-      titulo: 'Luna Ejemplo',
-      detalle: 'Cédula ••••0000',
-      estado: 'Contacto pendiente',
-      valores: {
-        tipoIdentificacion: 'Cédula',
-        numeroIdentificacion: '0000000000',
-        nombres: 'Luna',
-        apellidos: 'Ejemplo',
-        direccion: 'Vía de prueba',
-        telefono: '0000000000',
-      },
-    },
-  ],
   agenda: [
     {
       id: '1',
@@ -61,17 +45,10 @@ function construirFila(
   v: Record<string, string>,
   anterior?: Registro,
 ): Registro {
-  const persona = [v['nombres'], v['apellidos']].join(' ').trim();
   const medico = v['medico'] || 'Mi agenda';
   const hora = [v['fecha'], v['inicio'], v['fin']].join(' · ');
-  const fila = { id, valores: v, titulo: persona || medico, detalle: hora, estado: v['estado'] };
+  const fila = { id, valores: v, titulo: medico, detalle: hora, estado: v['estado'] };
   switch (recurso) {
-    case 'pacientes':
-      return {
-        ...fila,
-        detalle: v['tipoIdentificacion'] + ' ••••' + v['numeroIdentificacion'].slice(-4),
-        estado: v['correo'] ? '' : 'Contacto pendiente',
-      };
     case 'agenda':
       return {
         ...fila,
@@ -94,7 +71,7 @@ export const simular: HttpInterceptorFn = (peticion, siguiente) => {
   )
     return siguiente(peticion);
   const [recurso, id] = peticion.url.slice(8).split('/');
-  if (!['enlaces', 'pacientes', 'agenda', 'excepciones', 'alertas', 'reportes'].includes(recurso))
+  if (!['enlaces', 'agenda', 'excepciones', 'alertas', 'reportes'].includes(recurso))
     return siguiente(peticion);
   const v = peticion.body as Record<string, string>;
   if (recurso === 'enlaces') {
@@ -113,16 +90,6 @@ export const simular: HttpInterceptorFn = (peticion, siguiente) => {
   if (peticion.method === 'GET') return responder([...filas]);
   const anterior = filas.find((f) => f.id === id);
   if (id && !anterior) return conflicto();
-  if (
-    recurso === 'pacientes' &&
-    filas.some(
-      (f) =>
-        f.id !== id &&
-        f.valores['tipoIdentificacion'] === v['tipoIdentificacion'] &&
-        f.valores['numeroIdentificacion'] === v['numeroIdentificacion'],
-    )
-  )
-    return conflicto();
   const fila = construirFila(
     recurso,
     id ?? String(filas.length + 1),

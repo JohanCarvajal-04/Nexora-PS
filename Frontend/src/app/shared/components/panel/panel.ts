@@ -26,7 +26,6 @@ export class Panel {
   readonly simulado = SIMULADO;
   readonly agenda = this.recurso === 'agenda';
   readonly informes = this.recurso === 'reportes';
-  readonly soloLectura = this.recurso === 'pacientes' && this.rol === 'Médico';
   readonly buscar = new FormControl('', { nonNullable: true });
   readonly fecha = new FormControl(fechaLocal(), { nonNullable: true });
   readonly hasta = new FormControl(fechaLocal(), { nonNullable: true });
@@ -69,9 +68,7 @@ export class Panel {
     return this.filas()
       .filter((f) => {
         const v = f.valores;
-        const incluye = (f.titulo + ' ' + f.detalle + ' ' + (v['numeroIdentificacion'] ?? ''))
-          .toLowerCase()
-          .includes(texto);
+        const incluye = (f.titulo + ' ' + f.detalle).toLowerCase().includes(texto);
         if (this.agenda) return incluye && this.periodo().includes(v['fecha']);
         if (this.informes)
           return incluye && v['fecha'] >= this.fecha.value && v['fecha'] <= this.hasta.value;
@@ -80,7 +77,6 @@ export class Panel {
       .sort((a, b) => a.detalle.localeCompare(b.detalle));
   }
   acciones(f: Registro) {
-    if (this.soloLectura) return [];
     if (this.agenda && !['Programada', 'Confirmada'].includes(f.estado ?? '')) return [];
     if (
       this.recurso === 'excepciones' &&

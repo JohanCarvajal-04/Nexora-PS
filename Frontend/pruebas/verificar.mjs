@@ -26,6 +26,7 @@ registerHooks({
   },
 });
 const { construir, validar } = await import('../src/app/shared/components/panel/formulario.ts');
+const { crearFormulario } = await import('../src/app/features/pacientes/formulario-paciente.ts');
 const { VISTAS } = await import('../src/app/features/vistas.ts');
 const { simular } = await import('../src/app/core/simulador.ts');
 const MENU = readFileSync(new URL('../src/app/core/menu.ts', import.meta.url), 'utf8');
@@ -36,12 +37,13 @@ const BASE = {
   apellidos: 'Ejemplo',
   direccion: 'Ejemplo',
   telefono: '0000000000',
-  tipoIdentificacion: 'Cédula',
   numeroIdentificacion: '0000000000',
-  nacimiento: '2000-01-01',
+  fechaNacimiento: '2000-01-01',
 };
-function registro(datos) {
-  return construir(VISTAS.pacientes.campos, { ...BASE, ...datos });
+function esValido(datos) {
+  const formulario = crearFormulario(null);
+  formulario.patchValue({ ...BASE, ...datos });
+  return formulario.valid;
 }
 async function pedir(ruta, datos) {
   const respuesta = await firstValueFrom(
@@ -49,25 +51,25 @@ async function pedir(ruta, datos) {
   );
   return respuesta.body;
 }
-test('Paciente sin correo', () => assert.ok(validar(registro({}))));
+test('Paciente sin correo', () => assert.ok(esValido({})));
 for (const [clave, valor] of Object.entries({
   correo: 'abc',
   telefono: '123',
-  alternativo: 'Ana',
-  nacimiento: '2999-01-01',
+  contactoNombre: 'Ana',
+  fechaNacimiento: '2999-01-01',
   numeroIdentificacion: '10',
   apellidos: ' ',
 })) {
-  test('Rechaza ' + clave, () => assert.equal(validar(registro({ [clave]: valor })), false));
+  test('Rechaza ' + clave, () => assert.equal(esValido({ [clave]: valor }), false));
 }
 test('Acepta contacto autorizado', () =>
   assert.ok(
-    validar(registro({ alternativo: 'Ana', telefonoAlternativo: '0000000000', autorizado: 'si' })),
+    esValido({
+      contactoNombre: 'Ana',
+      contactoTelefono: '0000000000',
+      contactoAutorizado: true,
+    }),
   ));
-test('Control de duplicados por par', async () => {
-  await assert.rejects(pedir('pacientes', BASE), { status: 409 });
-  assert.ok((await pedir('pacientes', { ...BASE, tipoIdentificacion: 'Pasaporte' })).id);
-});
 test('Producción sin simulador', () => assert.equal(INTERCEPTORES.length, 0));
 test('Menú administrativo', () =>
   assert.match(MENU, /ruta: 'cuentas'[^}]+roles: \['Administrador'\]/));
@@ -117,6 +119,8 @@ for (const ruta of [
   'medicos',
   'especialidades',
   'bloqueos',
+  'pacientes',
+  'pacientes/1/contacto',
 ]) {
   test('No intercepta solicitudes reales a ' + ruta, () => {
     const respuesta = simular(new HttpRequest('GET', '/api/v1/' + ruta), () => 'real');

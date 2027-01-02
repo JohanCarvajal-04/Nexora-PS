@@ -34,7 +34,7 @@ export const MENU: OpcionMenu[] = [
     lista: true,
     ruta: 'pacientes',
     titulo: 'Pacientes',
-    descripcion: 'Datos de contacto e historial de citas.',
+    descripcion: 'Búsqueda y datos de contacto.',
     icono: LucideUsers,
     roles: ['Recepcionista', 'Médico'],
   },

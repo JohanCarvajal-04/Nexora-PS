@@ -1,6 +1,6 @@
 # NEXORA · Matriz de cumplimiento de la capa de presentación
 
-Versión 0.1.0 · 31/12/2026 · Rama `feature/presentacion`
+Versión 0.2.0 · 02/01/2027 · Agrega la sección del A19. La tabla general es del 31/12/2026, rama `feature/presentacion`
 
 Fuente normativa íntegra: NEXORA, Estándares de desarrollo de software, versión 2.1 del 17/12/2026, páginas 1 a 7.
 Los nombres reproducen los del documento vigente. Las evidencias describen esta implementación y no sustituyen ninguna disposición.
@@ -36,3 +36,35 @@ No se autoriza la liberación con verificaciones pendientes. Ningún estándar s
 |ED-23|Integración y entorno reproducible|Equipo|Parcial|.github/workflows/ci.yml, package-lock.json y Dockerfile. Falta ejecutar CI, configurar controles obligatorios.|
 |ED-24|Pruebas y criterios de calidad|Sí|Parcial|pruebas/verificar.mjs y archivos spec.ts. Faltan Vitest oficial, pruebas integradas, interfaz y revisión de defectos críticos y altos.|
 |ED-25|Documentación técnica|Sí|Parcial|README.md y matriz versionados. Contratos provisionales documentados. OpenAPI final pendiente.|
+
+## A19 · Gestión de pacientes (02/01/2027)
+
+Evalúa solo el módulo de pacientes, en sus tres capas. Las pruebas están en `Artefactos/A19/REGISTRO.md`.
+
+| Código | Evaluación | Evidencia |
+|---|---|---|
+|ED-01|Cumple|`PacienteController`, `PacienteService` y `PacienteRepository`; en la web, `features/pacientes` solo usa HTTP.|
+|ED-02|Parcial|El módulo sigue la estructura actual. Los nombres de las carpetas raíz son un pendiente general.|
+|ED-03|Cumple|Checkstyle sin observaciones; archivos en kebab-case y selector `app-pacientes`.|
+|ED-04|Cumple|Prettier y Checkstyle sin observaciones.|
+|ED-05|Cumple|Servicio HTTP, formulario y pantalla separados. Se retiró el código de pacientes del panel genérico.|
+|ED-06|Cumple|ESLint y Checkstyle sin observaciones; TypeScript estricto.|
+|ED-07|No cumple, heredado|El A9 aprobado usa tablas en singular y no nombra las claves primarias. El A19 no crea objetos en la base.|
+|ED-08|Cumple|`uq_paciente_identificacion`, `uq_contacto_paciente` y `fk_contacto_paciente`. Probado con dos registros a la vez.|
+|ED-09|Cumple|Sin cambios de esquema; las migraciones V1 a V4 no se tocaron.|
+|ED-10|Cumple|Consultas JPA con parámetros y `@Transactional` en registro y actualización.|
+|ED-11|Cumple|Solo tokens de `styles.css` y fuente Inter.|
+|ED-12|Cumple|`app-avatar`, `app-aviso` e íconos de Lucide; radios de 12, 16 y 24 px.|
+|ED-13|Cumple|Reactive Forms, error por campo y estados de carga, vacío, éxito y error, con pruebas.|
+|ED-14|Parcial|Etiquetas visibles, uso con teclado y revisión a 360 y 1280 px. Falta lector de pantalla.|
+|ED-15|Cumple|`formulario-paciente.ts` en la web; Jakarta Bean Validation y reglas del servicio en la API.|
+|ED-16|Cumple|`@PreAuthorize` en cada operación. Pruebas de 401 y 403 por rol.|
+|ED-17|Cumple|El módulo no maneja claves ni las incluye en el código.|
+|ED-18|Parcial|Datos ficticios, y datos reducidos para el médico. Falta HTTPS, en el A31.|
+|ED-19|Cumple|`/api/v1/pacientes`, con DTO y códigos 200, 201, 400, 401, 403, 404 y 409. Publicado en OpenAPI.|
+|ED-20|Cumple|Errores con `ManejadorErrores`. Los registros de la API y Nginx no guardan la identificación.|
+|ED-21|Cumple|Rama `feature/a19-gestion-pacientes` y Conventional Commits.|
+|ED-22|Pendiente|Falta la aprobación de otro integrante en el Pull Request.|
+|ED-23|Parcial|Las comprobaciones de `ci.yml` pasan en local. Falta su ejecución en GitHub Actions con el Pull Request.|
+|ED-24|Cumple|43 pruebas de la API, 8 de la web y recorrido en navegador.|
+|ED-25|Cumple|Registro del A19, README y esta matriz.|
